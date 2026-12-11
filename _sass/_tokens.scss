@@ -1,0 +1,112 @@
+// Design tokens. Light is the default; dark applies via the OS setting or the
+// toggle (which sets data-theme on <html>).
+
+$hex-tile: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34.64' viewBox='0 0 60 34.64'%3E%3Cpath d='M0 17.32 10 0h20l10 17.32-10 17.32H10zM40 17.32h20' fill='none' stroke='%23fc7e3f' stroke-width='1'/%3E%3C/svg%3E";
+$hex-outline: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115.47'%3E%3Cpath d='M50 2 98 29.7v56.07L50 113.47 2 85.77V29.7z' fill='none' stroke='%23fc7e3f' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E";
+
+$file-icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E";
+
+$hex-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+
+$bp-sm: 640px;
+$bp-md: 860px;
+$bp-lg: 1200px;
+
+@mixin light-tokens {
+	--bg: #fbf8f5;
+	--surface: #ffffff;
+	--surface-2: #f5efe9;
+	--surface-3: #efe6de;
+	--text: #1f2329;
+	--text-muted: #5f6670;
+	--text-subtle: #8a8f96;
+	--border: rgba(60, 40, 20, 0.09);
+	--border-strong: rgba(60, 40, 20, 0.16);
+	--link: #c24e1c;
+	--accent-soft: rgba(252, 126, 63, 0.12);
+	--header-bg: rgba(251, 248, 245, 0.78);
+	--ink: #1f2329;
+	--ink-text: #f4efea;
+	--hex-opacity: 0.22;
+	--glow-opacity: 0.55;
+	--image-backdrop: #ffffff;
+	--image-filter: none;
+
+	--shadow-sm: 0 1px 2px rgba(60, 35, 15, 0.05), 0 1px 3px rgba(60, 35, 15, 0.05);
+	--shadow-md: 0 2px 4px rgba(60, 35, 15, 0.04), 0 8px 24px rgba(60, 35, 15, 0.08);
+	--shadow-lg: 0 4px 8px rgba(60, 35, 15, 0.04), 0 18px 40px rgba(60, 35, 15, 0.12);
+	--shadow-xl: 0 8px 16px rgba(60, 35, 15, 0.05), 0 32px 64px rgba(60, 35, 15, 0.14);
+	--shadow-accent: 0 6px 20px rgba(252, 126, 63, 0.35);
+	--inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+@mixin dark-tokens {
+	--bg: #12171c;
+	--surface: #1a2027;
+	--surface-2: #161c22;
+	--surface-3: #232b33;
+	--text: #e9ebee;
+	--text-muted: #a2abb5;
+	--text-subtle: #76808a;
+	--border: rgba(255, 255, 255, 0.07);
+	--border-strong: rgba(255, 255, 255, 0.14);
+	--link: #ff9e6b;
+	--accent-soft: rgba(252, 126, 63, 0.14);
+	--header-bg: rgba(18, 23, 28, 0.75);
+	--ink: #0c1014;
+	--ink-text: #f4efea;
+	--hex-opacity: 0.14;
+	--glow-opacity: 0.35;
+	--image-backdrop: #f4efea;
+	--image-filter: brightness(0.94);
+
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.3);
+	--shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.25), 0 18px 40px rgba(0, 0, 0, 0.4);
+	--shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.3), 0 32px 64px rgba(0, 0, 0, 0.5);
+	--shadow-accent: 0 6px 24px rgba(252, 126, 63, 0.3);
+	--inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root {
+	--accent: #fc7e3f;
+	--accent-strong: #e8642a;
+	--gradient: linear-gradient(135deg, #ffb057 0%, #fc7e3f 45%, #ef5a5f 100%);
+	--gradient-soft: linear-gradient(135deg, rgba(255, 176, 87, 0.16), rgba(239, 90, 95, 0.12));
+
+	--font-display: 'Space Grotesk', system-ui, sans-serif;
+	--font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+	--radius-sm: 8px;
+	--radius: 14px;
+	--radius-lg: 22px;
+	--container: 1160px;
+	--container-narrow: 760px;
+	--container-wide: 1320px;
+	--post-width: 880px;
+	--gutter: 24px;
+	--header-height: 68px;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+	color-scheme: light;
+	@include light-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		@include dark-tokens;
+	}
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	@include dark-tokens;
+}
+
+@media (max-width: $bp-sm) {
+	:root {
+		--gutter: 16px;
+	}
+}

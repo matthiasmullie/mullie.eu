@@ -1,41 +1,21 @@
 ---
-layout: default
-title: Tag
-weight: -1
+layout: base
 ---
 
-<h1 class="bottom-20">{{ page.type | capitalize }}: {{ page.title }}</h1>
+<header class="page-hero">
+	<div class="hex-pattern" aria-hidden="true"></div>
+	<div class="container">
+		<a class="back-link" href="{{ site.baseurl }}/blog/">{% include icon.html name='arrow-left' icon_size=16 %} All posts</a>
+		<p class="eyebrow">Tagged</p>
+		<h1 class="page-title">#{{ page.title }}</h1>
+		<p class="lead">{{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %} about {{ page.title }}.</p>
+	</div>
+</header>
 
-{% for post in page.posts %}
-    {% include post-listing.html post=post %}
-{% endfor %}
-
-<div class="pagenavi text-center">
-    <ul>
-        {% if page.previous_page %}
-            {% if page.page == 2 %}
-                <li><a href="{{ site.baseurl }}/" rel="prev"><i class="fa fa-caret-left"></i></a></li>
-            {% else %}
-                <li><a href="{{ site.baseurl }}/page{{page.previous_page}}" rel="prev"><i class="fa fa-caret-left"></i></a></li>
-            {% endif %}
-        {% else %}
-            <li><span class="inactive"><i class="fa fa-caret-left"></i></span></li>
-        {% endif %}
-
-        {% for page in (1..page.total_pages) %}
-            {% if page == page.page %}
-                <li><span>{{ page }}</span></li>
-            {% elsif page == 1 %}
-                <li><a href="{{ 'index.html' | prepend: site.baseurl | replace: '//', '/' | replace: 'index.html', '' }}">{{ page }}</a></li>
-            {% else %}
-                <li><a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a></li>
-            {% endif %}
-        {% endfor %}
-
-        {% if page.next_page %}
-            <li><a href="{{ site.baseurl }}/page{{page.next_page}}" rel="next"><i class="fa fa-caret-right"></i></a></li>
-        {% else %}
-            <li><span class="inactive"><i class="fa fa-caret-right"></i></span></li>
-        {% endif %}
-    </ul>
+<div class="container section section--tight">
+	<div class="post-list">
+		{% for post in page.posts %}
+			{% include post-card.html post=post variant='row' %}
+		{% endfor %}
+	</div>
 </div>

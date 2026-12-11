@@ -1,6 +1,6 @@
 title:            Matthias Mullie
-tagline:          'Software engineer'
-description:      'Matthias Mullie, software engineer'
+tagline:          'Staff software engineer'
+description:      'Matthias Mullie is a staff software engineer with an appetite for complex problems. Pragmatic jack of all trades who gets things done.'
 url:              https://www.mullie.eu
 baseurl:          ""
 image:            public/logo_300.png
@@ -8,24 +8,26 @@ enforce_ssl:      www.mullie.eu
 
 author:
   name:           'Matthias Mullie'
+  role:           'Staff software engineer'
+  employer:       'Wikimedia Foundation'
+  location:       'Belgium'
   twitter:        matthiasmullie
 
 maps:
   key:            AIzaSyCMyqg73kxoedXBjkQC0OGOLA7uQ9pf4W4
 
 markdown:         kramdown
-theme:            minima
-paginate:         5
-paginate_path:    "/page:num/"
+paginate:         8
+paginate_path:    "/blog/page:num/"
 
-version:          1.0.0
+version:          2.0.0
 
 github:
   repo:           https://github.com/matthiasmullie/mullie.eu
 
 permalink:        /:title/
 
-gems:
+plugins:
   - jekyll-feed
   - jekyll-paginate
   - jekyll-archives
@@ -36,8 +38,21 @@ jekyll-archives:
     - tags
   layouts:
     tag: tag
-  parmalinks:
-    tag: '/tag/:name'
+  permalinks:
+    tag: '/tag/:name/'
 
-# Titles of posts to be displayed in "top posts" widget
+sass:
+  style:          compressed
+
+exclude:
+  - Dockerfile
+  - docker-compose.yml
+  - makefile
+  - README.md
+  - src
+  - .idea
+  - .sass-cache
+  - .jekyll-cache
+
+# Titles of posts to be featured on the home page & below posts
 top_posts:       ["Geographic searches within a certain distance", "Regular expressions for pros", "Measuring software complexity"]

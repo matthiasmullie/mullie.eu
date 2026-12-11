@@ -1,0 +1,45 @@
+// Rouge syntax highlighting. Code blocks are dark in both themes.
+:root {
+	--code-bg: #1b2128;
+	--code-header-bg: #242b33;
+	--code-text: #e4e1dc;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--code-bg: #0e1216;
+		--code-header-bg: #171c22;
+	}
+}
+
+:root[data-theme="dark"] {
+	--code-bg: #0e1216;
+	--code-header-bg: #171c22;
+}
+
+.highlight {
+	.c, .c1, .cm, .cs, .cd, .ch, .cpf { color: #7d8a96; font-style: italic; }
+	.cp { color: #c49bef; }
+	.k, .kd, .kn, .kp, .kr, .kv { color: #ff9a62; }
+	.kc, .kt { color: #f7c46c; }
+	.o, .ow { color: #c8ccd4; }
+	.p, .pi { color: #a9b0ba; }
+	.s, .s1, .s2, .sa, .sb, .sc, .dl, .sh, .sx, .ss { color: #b4dd8a; }
+	.sd { color: #8fa77a; font-style: italic; }
+	.se, .si { color: #f7c46c; }
+	.sr { color: #7fd4cf; }
+	.m, .mb, .mf, .mh, .mi, .mo, .il, .mx { color: #f7c46c; }
+	.na, .py { color: #f7c46c; }
+	.nb, .bp { color: #c49bef; }
+	.nc, .nn { color: #f9d987; }
+	.no { color: #f78c6c; }
+	.nd, .ne, .nl { color: #ff9a62; }
+	.nf, .fm { color: #7cc4ff; }
+	.nt { color: #ff8b7b; }
+	.nv, .vi, .vg, .vc, .vm { color: #ffb38a; }
+	.nx, .n { color: var(--code-text); }
+	.gd { color: #ff8b7b; background: rgba(255, 139, 123, 0.1); }
+	.gi { color: #b4dd8a; background: rgba(180, 221, 138, 0.1); }
+	.gh, .gu { color: #7cc4ff; font-weight: 600; }
+	.err { color: #ff8b7b; }
+}

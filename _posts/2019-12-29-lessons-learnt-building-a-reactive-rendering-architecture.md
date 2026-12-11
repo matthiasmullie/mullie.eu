@@ -3,7 +3,7 @@ layout: post
 title: Building a reactive frontend
 image: reactive.png
 description: Constraints precluded using any of the available frameworks at that time, but we did end up borrowing some ideas and unintentionally & iteratively ended up building our own little reactive architecture.
-tags: [ javascript ]
+tags: [ JavaScript ]
 ---
 
 What do you do when you want a reactive rendering frontend in an environment with constraints that preclude the use of any modern framework?

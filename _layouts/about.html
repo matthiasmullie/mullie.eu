@@ -1,0 +1,94 @@
+---
+layout: base
+body_class: page-about
+---
+
+{% assign country_count = site.data.places | map: 'country' | uniq | size %}
+
+<header class="page-hero about-hero">
+	<div class="hex-pattern" aria-hidden="true"></div>
+	<div class="container about-hero-inner">
+		<div class="about-photo">
+			<div class="about-photo-frame">
+				<img src="{{ site.baseurl }}/public/matthiasmullie.jpeg" alt="Matthias Mullie" width="460" height="460">
+			</div>
+		</div>
+		<div>
+			<p class="eyebrow">About me</p>
+			<h1 class="page-title">{{ site.author.name }}</h1>
+			<p class="lead">{{ site.author.role }} at {{ site.author.employer }}, based in {{ site.author.location }}.</p>
+			<div class="hero-actions">
+				<a class="button button--primary" href="{{ site.baseurl }}/public/cv/matthias-mullie.pdf">{% include icon.html name='file' icon_size=18 %} Résumé (PDF)</a>
+				<a class="button button--ghost" href="#contact">{% include icon.html name='mail' icon_size=18 %} Get in touch</a>
+			</div>
+		</div>
+	</div>
+</header>
+
+<div class="container section section--tight about-layout">
+	<div class="prose">
+		{{ content }}
+	</div>
+
+	<aside class="about-aside">
+		<div class="card fact-card">
+			<p class="eyebrow">Quick facts</p>
+			<dl class="facts">
+				<div><dt>Role</dt><dd>{{ site.author.role }}</dd></div>
+				<div><dt>At</dt><dd>{{ site.author.employer }}</dd></div>
+				<div><dt>Stack</dt><dd>PHP, Python, MySQL, JavaScript</dd></div>
+				<div><dt>AFK</dt><dd>Soccer, running &amp; traveling</dd></div>
+			</dl>
+			{% include social.html stretch=true %}
+		</div>
+	</aside>
+</div>
+
+<section class="section section--alt">
+	<div class="container">
+		<header class="section-header reveal">
+			<p class="eyebrow">Experience</p>
+			<h2 class="section-title">Where I've been working</h2>
+		</header>
+
+		<ol class="timeline">
+			{% for job in site.data.experience %}
+				<li class="timeline-item reveal">
+					<span class="timeline-marker" aria-hidden="true"></span>
+					<div class="card timeline-card">
+						<p class="timeline-period">{{ job.period }}</p>
+						<h3 class="timeline-role">{{ job.role }}</h3>
+						<p class="timeline-org">
+							{% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}
+							<span aria-hidden="true">·</span> {{ job.place }}
+						</p>
+						{% if job.text %}<p>{{ job.text }}</p>{% endif %}
+					</div>
+				</li>
+			{% endfor %}
+		</ol>
+	</div>
+</section>
+
+<section class="section" id="contact">
+	<div class="container container--narrow">
+		{% include contactform.html %}
+	</div>
+</section>
+
+<section class="section section--alt" id="places">
+	<div class="container">
+		<header class="section-header section-header--split reveal">
+			<div>
+				<p class="eyebrow">Scratchmap</p>
+				<h2 class="section-title">Places I've been</h2>
+				<p class="section-lead">Nothing quite as energizing as taking a trip. Plenty of gaps remaining.</p>
+			</div>
+		</header>
+	</div>
+	<div class="container container--wide">
+		<div class="map-frame card card--raised">
+			{% include map.html %}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,24 @@
+- role: Staff software engineer
+  org: Wikimedia Foundation
+  url: https://wikimediafoundation.org
+  place: Remote
+  period: 2012 – present
+  text: >-
+    Implemented many, many new features across Wikimedia projects, among which: cross-wiki notifications,
+    a discussion board, structured (meta)data for multimedia, media search & semantic search.
+    Work ranges all across the stack, from high-level systems architecture to low-level implementation details,
+    from being involved in product & design to improving backend performance.
+- role: Lead developer
+  org: Wijs
+  url: https://www.linkedin.com/company/dukeandgrace/
+  place: Ghent, Belgium
+  period: 2008 – 2012
+  text: >-
+    Architected & implemented marketing websites, e-commerce, ERP integrations & (small) social platforms.
+    Led & mentored a 6-person team, and led the technical direction of open source Fork CMS,
+    growing it to 4k+ installs/month.
+- role: Web developer
+  org: Blade fx
+  url: https://www.linkedin.com/company/blade-fx-kuurne/
+  place: Kuurne, Belgium
+  period: 2008

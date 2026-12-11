@@ -1,0 +1,66 @@
+---
+layout: base
+title: Blog
+description: Knowledge and experience collected along the way, things I wish I'd known sooner, and the occasional rabbit hole.
+---
+
+{% comment %}
+	Sort tags by post count (descending), then by name. Liquid cannot sort by
+	count, so sort on keys like "0995|php": 1000 minus the count, zero-padded.
+{% endcomment %}
+{% assign tag_sort_keys = '' | split: '' %}
+{% for tag in site.tags %}
+	{% assign inverted_count = 1000 | minus: tag[1].size | prepend: '000' | slice: -4, 4 %}
+	{% assign tag_sort_key = inverted_count | append: '|' | append: tag[0] %}
+	{% assign tag_sort_keys = tag_sort_keys | push: tag_sort_key %}
+{% endfor %}
+{% assign tag_sort_keys = tag_sort_keys | sort %}
+
+<header class="page-hero">
+	<div class="hex-pattern" aria-hidden="true"></div>
+	<div class="container">
+		<p class="eyebrow">Blog</p>
+		<h1 class="page-title">Notes from years of building for the web</h1>
+		<p class="lead">Knowledge and experience collected along the way, things I wish I'd known sooner, and the occasional rabbit hole.</p>
+		<ul class="tag-list tag-list--large">
+			{% for tag_sort_key in tag_sort_keys %}
+				{% assign tag_name = tag_sort_key | split: '|' | last %}
+				<li><a class="chip" href="{{ site.baseurl }}/tag/{{ tag_name | slugify }}/">{{ tag_name }} <span class="chip-count">{{ site.tags[tag_name].size }}</span></a></li>
+			{% endfor %}
+		</ul>
+	</div>
+</header>
+
+<div class="container section section--tight">
+	<div class="post-list">
+		{% for post in paginator.posts %}
+			{% include post-card.html post=post variant='row' %}
+		{% endfor %}
+	</div>
+
+	{% if paginator.total_pages > 1 %}
+		<nav class="pagination" aria-label="Pagination">
+			{% if paginator.previous_page %}
+				<a class="pagination-step" href="{{ paginator.previous_page_path | prepend: site.baseurl }}" rel="prev" aria-label="Newer posts">{% include icon.html name='arrow-left' size=18 %}</a>
+			{% else %}
+				<span class="pagination-step is-disabled" aria-hidden="true">{% include icon.html name='arrow-left' size=18 %}</span>
+			{% endif %}
+
+			{% for page_number in (1..paginator.total_pages) %}
+				{% if page_number == paginator.page %}
+					<span class="pagination-page is-current" aria-current="page">{{ page_number }}</span>
+				{% elsif page_number == 1 %}
+					<a class="pagination-page" href="{{ site.baseurl }}/blog/">{{ page_number }}</a>
+				{% else %}
+					<a class="pagination-page" href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page_number }}">{{ page_number }}</a>
+				{% endif %}
+			{% endfor %}
+
+			{% if paginator.next_page %}
+				<a class="pagination-step" href="{{ paginator.next_page_path | prepend: site.baseurl }}" rel="next" aria-label="Older posts">{% include icon.html name='arrow-right' size=18 %}</a>
+			{% else %}
+				<span class="pagination-step is-disabled" aria-hidden="true">{% include icon.html name='arrow-right' size=18 %}</span>
+			{% endif %}
+		</nav>
+	{% endif %}
+</div>

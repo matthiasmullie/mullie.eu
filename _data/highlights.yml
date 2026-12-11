@@ -1,0 +1,21 @@
+# Work highlights, featured on the home page.
+- title: Reader experiments
+  icon: flask
+  org: Wikipedia
+  url: https://www.mediawiki.org/wiki/Extension:ReaderExperiments
+  text: Rapid experiments to keep readers around. Most of them fail, and that's kind of the point.
+- title: Media search
+  icon: search
+  org: Wikimedia Commons
+  url: https://www.mediawiki.org/wiki/Extension:MediaSearch
+  text: A search experience built for images, video & audio, helping people find the right file among 100+ million others.
+- title: Structured data
+  icon: database
+  org: Wikimedia Commons & Wikipedia
+  url: https://commons.wikimedia.org/wiki/Commons:Structured_data
+  text: Machine-readable and multilingual metadata for media files, and the features built on top of it, like image suggestions.
+- title: Cross-wiki notifications
+  icon: bell
+  org: Wikipedia & sister projects
+  url: https://www.mediawiki.org/wiki/Extension:Echo
+  text: Notifications that follow editors across hundreds of wikis, so they never miss a reply, mention or thank-you.

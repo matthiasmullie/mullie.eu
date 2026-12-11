@@ -1,0 +1,36 @@
+<header class="site-header" data-header>
+	<div class="container site-header-inner">
+		<a class="brand" href="{{ site.baseurl }}/" aria-label="{{ site.title }}, home">
+			<img class="brand-logo" src="{{ site.baseurl }}/public/assets/images/logo.png" alt="" width="40" height="40">
+			<span class="brand-name">{{ site.title }}</span>
+		</a>
+
+		<nav class="site-nav" id="site-nav" aria-label="Main">
+			<ul>
+				{% for item in site.data.navigation %}
+					{% if page.url contains item.url %}
+						{% assign nav_is_active = true %}
+					{% elsif item.url == '/blog/' and page.collection == 'posts' %}
+						{% assign nav_is_active = true %}
+					{% elsif item.url == '/blog/' and page.type == 'tag' %}
+						{% assign nav_is_active = true %}
+					{% else %}
+						{% assign nav_is_active = false %}
+					{% endif %}
+					<li><a href="{{ site.baseurl }}{{ item.url }}"{% if nav_is_active %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+				{% endfor %}
+			</ul>
+		</nav>
+
+		<div class="site-header-actions">
+			<button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+				{% include icon.html name='moon' class='icon-moon' %}
+				{% include icon.html name='sun' class='icon-sun' %}
+			</button>
+			<button class="icon-button nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+				{% include icon.html name='menu' class='icon-open' %}
+				{% include icon.html name='close' class='icon-close' %}
+			</button>
+		</div>
+	</div>
+</header>

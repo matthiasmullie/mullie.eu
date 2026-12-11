@@ -1,0 +1,104 @@
+# Places I've been, shown on the map on the about page. `home: true` marks where I live.
+- { name: 'Ardèche', country: France, lat: 44.449013, lng: 4.334234 }
+- { name: 'Paris', country: France, lat: 48.893992, lng: 2.229966 }
+- { name: 'Chamonix', country: France, lat: 45.923697, lng: 6.869433 }
+- { name: 'Vannes', country: France, lat: 47.658236, lng: -2.760847 }
+- { name: 'Puy de Dôme', country: France, lat: 45.764963, lng: 2.956389 }
+- { name: 'Bardolino', country: Italy, lat: 45.531256, lng: 10.748857 }
+- { name: 'Venice', country: Italy, lat: 45.440847, lng: 12.315515 }
+- { name: 'Leeuwarden', country: Netherlands, lat: 53.201233, lng: 5.799913 }
+- { name: 'La Pineda', country: Spain, lat: 41.074315, lng: 1.178223 }
+- { name: 'Leuven', country: Belgium, lat: 50.879844, lng: 4.700518 }
+- { name: 'De Haan', country: Belgium, lat: 51.283878, lng: 3.063494 }
+- { name: 'Vielsalm', country: Belgium, lat: 50.284017, lng: 5.914690 }
+- { name: 'Mouzaive', country: Belgium, lat: 49.853790, lng: 4.963180 }
+- { name: 'Vossemeren', country: Belgium, lat: 51.255469, lng: 5.327299 }
+- { name: 'Berlin', country: Germany, lat: 52.520007, lng: 13.404954 }
+- { name: 'Columbia, MD', country: United States, lat: 39.203714, lng: -76.861046 }
+- { name: 'Phoenix', country: United States, lat: 33.448377, lng: -112.074037 }
+- { name: 'San Francisco', country: United States, lat: 37.774929, lng: -122.419416 }
+- { name: 'Paphos', country: Cyprus, lat: 34.803553, lng: 32.395401 }
+- { name: 'Amsterdam', country: Netherlands, lat: 52.370216, lng: 4.895168 }
+- { name: 'Yosemite', country: United States, lat: 37.715684, lng: -119.677369 }
+- { name: 'New York', country: United States, lat: 40.757348, lng: -73.988226 }
+- { name: 'Zürich', country: Switzerland, lat: 47.349500, lng: 8.492050 }
+- { name: 'Beaune', country: France, lat: 47.0244289, lng: 4.8296052 }
+- { name: 'Cannes', country: France, lat: 43.552847, lng: 7.017369 }
+- { name: 'Nice', country: France, lat: 43.710173, lng: 7.261953 }
+- { name: 'Monaco', country: Monaco, lat: 43.738418, lng: 7.424616 }
+- { name: 'Las Vegas', country: United States, lat: 36.124745, lng: -115.172081 }
+- { name: 'Lyon', country: France, lat: 45.764043, lng: 4.835659 }
+- { name: 'Mexico City', country: Mexico, lat: 19.434660, lng: -99.146468 }
+- { name: 'Teotihuacan', country: Mexico, lat: 19.685267, lng: -98.872119 }
+- { name: 'Lisbon', country: Portugal, lat: 38.722252, lng: -9.139337 }
+- { name: 'Dublin', country: Ireland, lat: 53.349805, lng: -6.260310 }
+- { name: 'Vancouver', country: Canada, lat: 49.282729, lng: -123.120738 }
+- { name: 'Whistler', country: Canada, lat: 50.115607, lng: -122.954264 }
+- { name: 'Dubrovnik', country: Croatia, lat: 42.650661, lng: 18.094424 }
+- { name: 'Split', country: Croatia, lat: 43.508132, lng: 16.440193 }
+- { name: 'Plitvice', country: Croatia, lat: 44.865397, lng: 15.582012 }
+- { name: 'London', country: United Kingdom, lat: 51.514598, lng: -0.109108 }
+- { name: 'Munich', country: Germany, lat: 48.131603, lng: 11.549678 }
+- { name: 'Seattle', country: United States, lat: 47.606209, lng: -122.332071 }
+- { name: 'Hazyview', country: South Africa, lat: -25.037082, lng: 31.080536 }
+- { name: 'Kruger National Park', country: South Africa, lat: -24.225000, lng: 31.282633 }
+- { name: 'Eswatini', country: Eswatini, lat: -26.440400, lng: 31.188800 }
+- { name: 'St Lucia', country: South Africa, lat: -28.376206, lng: 32.419212 }
+- { name: 'Durban', country: South Africa, lat: -29.655275, lng: 31.125739 }
+- { name: 'Cape Town', country: South Africa, lat: -33.941558, lng: 18.408553 }
+- { name: 'Montréal', country: Canada, lat: 45.497963, lng: -73.571636 }
+- { name: 'Grand Canyon', country: United States, lat: 36.025155, lng: -113.788809 }
+- { name: 'Budapest', country: Hungary, lat: 47.493618, lng: 19.056274 }
+- { name: 'Florence', country: Italy, lat: 43.7733392, lng: 11.2540148 }
+- { name: 'Rome', country: Italy, lat: 41.9063745, lng: 12.4607276 }
+- { name: 'Wingene', country: Belgium, lat: 51.0959469, lng: 3.2927145 }
+- { name: 'Maastricht', country: Netherlands, lat: 50.848290, lng: 5.693783 }
+- { name: 'Saint Paul', country: United States, lat: 44.9449073, lng: -93.1002686 }
+- { name: 'Strasbourg', country: France, lat: 48.581219, lng: 7.748574 }
+- { name: 'Stockholm', country: Sweden, lat: 59.3314755, lng: 18.0451259 }
+- { name: 'Zion National Park', country: United States, lat: 37.348099, lng: -113.089996 }
+- { name: 'Los Cristianos', country: Spain, lat: 28.0531918, lng: -16.7111514 }
+- { name: 'Atlanta', country: United States, lat: 33.801574, lng: -84.326401 }
+- { name: 'Épernay', country: France, lat: 49.0067279, lng: 3.9187523 }
+- { name: 'Pairi Daiza', country: Belgium, lat: 50.5848807, lng: 3.8871558 }
+- { name: 'Genk', country: Belgium, lat: 50.9768086, lng: 5.4756089 }
+- { name: 'Aubagne', country: France, lat: 43.282555, lng: 5.558557 }
+- { name: 'Rotterdam', country: Netherlands, lat: 51.9226036, lng: 4.4715608 }
+- { name: 'Nieuwpoort', country: Belgium, lat: 51.1456230, lng: 2.7101812 }
+- { name: 'Dún Laoghaire', country: Ireland, lat: 53.2919739, lng: -6.1355585 }
+- { name: 'La Rochelle', country: France, lat: 46.200561, lng: -1.095366 }
+- { name: "Lac de l'Eau d'Heure", country: Belgium, lat: 50.190699, lng: 4.352376 }
+- { name: 'Athens', country: Greece, lat: 37.9847295, lng: 23.727437 }
+- { name: 'Copenhagen', country: Denmark, lat: 55.6830183, lng: 12.5840604 }
+- { name: 'Maspalomas', country: Spain, lat: 27.7470892, lng: -15.5971816 }
+- { name: 'Valkenburg', country: Netherlands, lat: 50.880087, lng: 5.830418 }
+- { name: 'Prague', country: Czechia, lat: 50.078247, lng: 14.4281572 }
+- { name: 'Poperinge', country: Belgium, lat: 50.841410, lng: 2.728570 }
+- { name: 'Heers', country: Belgium, lat: 50.7472468, lng: 5.304934 }
+- { name: 'Cologne', country: Germany, lat: 50.938669, lng: 6.890871 }
+- { name: 'Baden-Baden', country: Germany, lat: 48.7626753, lng: 8.2421959 }
+- { name: 'Serfaus', country: Austria, lat: 47.0372502, lng: 10.6089763 }
+- { name: 'Mechelen', country: Belgium, lat: 51.025880, lng: 4.473730 }
+- { name: 'Vosges', country: France, lat: 48.064264, lng: 7.0216043 }
+- { name: 'Istanbul', country: Turkey, lat: 40.978190, lng: 28.868060 }
+- { name: 'Luxembourg', country: Luxembourg, lat: 49.602420, lng: 6.127740 }
+- { name: 'Nairobi', country: Kenya, lat: -1.265192, lng: 36.804774 }
+- { name: 'Amboseli', country: Kenya, lat: -2.732720, lng: 37.375101 }
+- { name: 'Étretat', country: France, lat: 49.708350, lng: 0.202309 }
+- { name: 'Cancale', country: France, lat: 48.703115, lng: -1.846628 }
+- { name: 'Orbec', country: France, lat: 49.024888, lng: 0.358795 }
+- { name: 'Geneva', country: Switzerland, lat: 46.210268, lng: 6.147444 }
+- { name: 'Savoie', country: France, lat: 45.622542, lng: 6.784675 }
+- { name: 'Heuvelland', country: Belgium, lat: 50.758424, lng: 2.839461 }
+- { name: 'Marrakech', country: Morocco, lat: 31.623871, lng: -7.986919 }
+- { name: 'Toubkal', country: Morocco, lat: 31.060737, lng: -7.914649 }
+- { name: 'Gerlos', country: Austria, lat: 47.229877, lng: 12.045931 }
+- { name: 'Arnhem', country: Netherlands, lat: 51.980494, lng: 5.904742 }
+- { name: 'Jura', country: France, lat: 46.272306, lng: 5.939453 }
+- { name: 'Amboise', country: France, lat: 47.431430, lng: 0.954300 }
+- { name: 'Barcelona', country: Spain, lat: 41.389660, lng: 2.158140 }
+- { name: 'Warredal', country: Belgium, lat: 51.077859, lng: 5.687466 }
+- { name: 'Mallorca', country: Spain, lat: 39.523934, lng: 2.742095 }
+- { name: 'Valencia', country: Spain, lat: 39.471366, lng: -0.377998 }
+- { name: 'St. Gallenkirch', country: Austria, lat: 47.021824, lng: 9.964831 }
+- { name: 'Home', country: Belgium, lat: 50.809488, lng: 3.324494, home: true }

@@ -1,0 +1,34 @@
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer-grid">
+			<div class="site-footer-about">
+				<a class="brand" href="{{ site.baseurl }}/">
+					<img class="brand-logo" src="{{ site.baseurl }}/public/assets/images/logo.png" alt="" width="40" height="40" loading="lazy">
+					<span class="brand-name">{{ site.title }}</span>
+				</a>
+				<p>{{ site.author.role }} with an appetite for complex problems. Pragmatic jack of all trades who gets things done at {{ site.author.employer }}.</p>
+			</div>
+
+			<nav class="site-footer-links" aria-label="Footer">
+				<h2 class="eyebrow">Navigate</h2>
+				<ul>
+					<li><a href="{{ site.baseurl }}/">Home</a></li>
+					{% for item in site.data.navigation %}
+						<li><a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a></li>
+					{% endfor %}
+					<li><a href="{{ site.baseurl }}/about/#contact">Contact</a></li>
+				</ul>
+			</nav>
+
+			<div class="site-footer-social">
+				<h2 class="eyebrow">Socials</h2>
+				{% include social.html stretch=true %}
+			</div>
+		</div>
+
+		<div class="site-footer-bottom">
+			<span>© 2013–{{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+			<span>Built with Jekyll · <a href="{{ site.github.repo }}">Source on GitHub</a></span>
+		</div>
+	</div>
+</footer>

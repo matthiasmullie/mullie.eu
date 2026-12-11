@@ -1,0 +1,101 @@
+# Own projects. `featured` ones show on the home page; `status` adds a label.
+- name: Scrapbook
+  tagline: PHP cache environment
+  url: https://www.scrapbook.cash
+  github: matthiasmullie/scrapbook
+  packagist: matthiasmullie/scrapbook
+  image: scrapbook.png
+  featured: true
+  tech: [PHP, Memcached, Redis]
+  text: A Memcached-like API for multiple cache backends, with stampede protection, sharding & transactions on top.
+- name: Minify
+  tagline: CSS & JS minifier
+  url: https://github.com/matthiasmullie/minify
+  github: matthiasmullie/minify
+  packagist: matthiasmullie/minify
+  image: minify.png
+  featured: true
+  tech: [PHP]
+  text: How did a few regular expressions for a CMS grow into this thing with more than 10 million installs?
+- name: Post to email
+  tagline: Form submissions for static sites
+  url: https://github.com/matthiasmullie/post-to-email
+  github: matthiasmullie/post-to-email
+  image: post-to-email.png
+  featured: true
+  tech: [Docker]
+  text: A simple container that provides an endpoint to submit forms to, turning those form fields into an email to you.
+- name: Runway
+  tagline: Whip up an API in no time
+  url: https://github.com/matthiasmullie/runway
+  github: matthiasmullie/runway
+  packagist: matthiasmullie/runway
+  featured: true
+  status: Work in progress
+  tech: [PHP, API]
+  text:
+- name: Effort
+  tagline: Workout tracker & training plan
+  url: https://www.effortapp.com/
+  image: effort.png
+  status: Discontinued
+  tech: [React Native, TypeScript, PHP, Queues]
+  text: >-
+    Track your fitness, analyse your workouts, and get tailored training recommendations.
+    A mobile app on top of an extensive API that integrates with external services like Garmin & Strava.
+- name: Cauditor
+  tagline: Code metrics analyzer
+  url: https://web.archive.org/web/20170612235021/http://cauditor.org/
+  image: cauditor.png
+  status: Discontinued
+  tech: [Python, PHP, AWS, SQS]
+  text: >-
+    A SaaS on AWS to extract & visualize metrics for PHP projects. Linked GitHub repos were sent to 2 SQS queues
+    (1 priority for the last commit, another for history) where metrics were generated & submitted back.
+- name: Types
+  tagline: Easy input validation/cast to a spec
+  url: https://github.com/matthiasmullie/types
+  github: matthiasmullie/types
+  packagist: matthiasmullie/types
+  tech: [PHP]
+  text: Describe your API input/output spec and this'll take care of the rest.
+- name: Router
+  tagline: Lightweight request handler/router
+  url: https://github.com/matthiasmullie/router
+  github: matthiasmullie/router
+  packagist: matthiasmullie/router
+  tech: [PHP]
+  text: Just a simple PSR-15 layer on top of FastRoute.
+- name: geo
+  tagline: Geographic searches & clustering
+  url: https://github.com/matthiasmullie/geo
+  github: matthiasmullie/geo
+  packagist: matthiasmullie/geo
+  tech: [PHP]
+  text: Helper for geographic searches & clustering of coordinates.
+- name: path-converter
+  tagline: Relative path conversion
+  url: https://github.com/matthiasmullie/path-converter
+  github: matthiasmullie/path-converter
+  packagist: matthiasmullie/path-converter
+  tech: [PHP]
+  text: Converts paths relative to one path to another.
+- name: jquery-autoexpand
+  tagline: Growing textareas
+  url: https://github.com/matthiasmullie/jquery-autoexpand
+  github: matthiasmullie/jquery-autoexpand
+  tech: [JavaScript]
+  text: Auto-expands textareas so they grow as you type.
+- name: jquery-simple-slideshow
+  tagline: Low-config slideshow
+  url: https://github.com/matthiasmullie/jquery-simple-slideshow
+  github: matthiasmullie/jquery-simple-slideshow
+  tech: [JavaScript]
+  text: A simple, low-config, jQuery-based slideshow.
+- name: ci-sniffer
+  tagline: CI environment details
+  url: https://github.com/matthiasmullie/ci-sniffer
+  github: matthiasmullie/ci-sniffer
+  status: Abandoned
+  tech: [PHP]
+  text: Extract build & environment details from just about any CI server.

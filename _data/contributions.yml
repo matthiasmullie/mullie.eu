@@ -1,0 +1,4 @@
+# Projects I've significantly contributed to.
+- { name: MediaWiki, url: 'https://www.mediawiki.org', image: mediawiki.png }
+- { name: Fork CMS, url: 'https://www.fork-cms.com', image: forkcms.png }
+- { name: PDepend, url: 'https://pdepend.org/', image: pdepend.png }

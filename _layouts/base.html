@@ -1,110 +1,44 @@
 <!DOCTYPE html>
-<html xmlns="https://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:article="http://ogp.me/ns/article" itemscope itemtype="http://schema.org/WebPage">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
 
-	<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+	{% comment %}Apply the stored theme & reveal animations before the first paint, to prevent flashes{% endcomment %}
+	<script>
+		try {
+			var storedTheme = localStorage.getItem('theme');
+			if (storedTheme === 'light' || storedTheme === 'dark') {
+				document.documentElement.setAttribute('data-theme', storedTheme);
+			}
+		} catch (e) {}
+		if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			document.documentElement.classList.add('has-reveal');
+		}
+	</script>
 
-	{% comment %}Bootstrap core CSS{% endcomment %}
-	<link href="{{ site.baseurl }}/public/assets/css/bootstrap.css" rel="stylesheet">
-
-	{% comment %}Custom styles for this template{% endcomment %}
-	<link href="{{ site.baseurl }}/public/assets/css/font-awesome.min.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/plugins.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/animate.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/style.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/override.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/color-light.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/color-dark.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/syntax-light.css" rel="stylesheet">
-	<link href="{{ site.baseurl }}/public/assets/css/syntax-dark.css" rel="stylesheet">
-
-	{% comment %}jQuery load{% endcomment %}
-	<script src="{{ site.baseurl }}/public/assets/js/jquery.min.js"></script>
-
-	{% comment %}HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries{% endcomment %}
-	<!--[if lt IE 9]>
-	<script src="{{ site.baseurl }}/public/assets/js/html5shiv.min.js"></script>
-	<script src="{{ site.baseurl }}/public/assets/js/respond.min.js"></script>
-	<![endif]-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<link href="{{ site.baseurl }}/public/assets/css/main.css" rel="stylesheet">
 
 	{% include head_meta.html %}
 </head>
 
-<body class="theme-base-mullie">
+<body class="{{ page.body_class | default: layout.body_class | default: 'page-default' }}">
 {% include ga.html %}
 
-<div id="wrap">
-	<div class="main-inner-content">
-		<header id="header">
-			<div class="main-header">
-				<div class="container">
-					<div class="row">
-						<div class="col-md-2 col-sm-12 col-xs-10 text-sm-center bottom-sm-20 bottom-xs-0">
-							<div class="logo-area">
-								<h1 class="site-title">
-									<a href="{{ site.baseurl }}/">
-										<img src="{{ site.baseurl }}/public/assets/images/logo.png" alt="">
-									</a>
-									<span class="site-descriptions">{{ site.title }}</span>
-								</h1>
-							</div>
-						</div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-						<div class="col-md-7 col-sm-12 text-sm-center hidden-xs">
-							<div class="header-left-menu">
-								<div class="site-menu">
-									{% include menu.html %}
-								</div>
-							</div>
-						</div>
+{% include header.html %}
 
-						<div class="col-md-3 col-sm-12 top-sm-20 hidden-xs">
-							<div class="header-social-link">
-								<ul class="list-unstyled social hover bg text-sm-center">
-									{% include social.html %}
-								</ul>
-							</div>
-						</div>
+<main id="main">
+	{{ content }}
+</main>
 
-						<div class="col-xs-2 visible-xs">
-							<div class="mobile-menu-trigger">
-								<span class="mobile-menu-action sb-toggle-right navbar-right"><i class="fa fa-bars"></i></span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</header>
+{% include footer.html %}
 
-		{{ content }}
-
-		<footer id="footer">
-			<div class="footer-widgets">
-				<div class="container">
-					<div class="row">
-						<div class="col-md-12">
-							<div class="widget footer-social">
-								<ul class="list-unstyled social color bg text-right">
-									{% include social.html %}
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</footer>
-	</div>
-
-	<div class="sb-slidebar sb-right">
-		<div class="sb-menu-trigger"></div>
-	</div>
-</div>
-
-<script src="{{ site.baseurl }}/public/assets/js/bootstrap.min.js"></script>
-<script src="{{ site.baseurl }}/public/assets/js/slidebar.js"></script>
-<script src="{{ site.baseurl }}/public/assets/js/magnificpopup.js"></script>
-<script src="{{ site.baseurl }}/public/assets/js/functions.js"></script>
+<script src="{{ site.baseurl }}/public/assets/js/site.js" defer></script>
 </body>
 </html>

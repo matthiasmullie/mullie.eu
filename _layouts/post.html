@@ -1,122 +1,144 @@
 ---
-layout: default
+layout: base
+body_class: page-post
 ---
 
-<article itemprop="mainEntity" itemscope itemtype="https://schema.org/Article">
-  <meta itemprop="mainEntityOfPage" content="{{ site.url }}{{ page.url }}">
-  {% if page.image %}
-  <meta itemprop="image" content="{{ site.baseurl }}/public/posts/{{ page.image }}">
-  <meta itemprop="thumbnailUrl" content="{{ site.baseurl }}/public/posts/{{ page.image }}">
-  {% endif %}
-  <meta itemprop="description" content="{% if page.description %}{{ page.description | strip_html }}{% else %}{{ site.description | strip_html }}{% endif %}">
-  <meta itemprop="url" content="{{ site.url }}{{ page.url }}">
-  <meta itemprop="headline" content="{{ page.title }}">
-  <meta itemprop="author" content="{{ site.author.name }}">
-  <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization" style="display: none">
-    <meta itemprop="name" content="{{ site.title }}">
-    <meta itemprop="logo" content="{{ site.url }}{{ site.image }}">
-  </div>
+{% assign post_minutes = content | number_of_words | divided_by: 150 | at_least: 1 %}
+{% assign post_year = page.date | date: '%Y' | plus: 0 %}
+{% assign current_year = site.time | date: '%Y' | plus: 0 %}
+{% assign post_age = current_year | minus: post_year %}
 
-  <div class="entry-item detail">
-    <div class="entry-header">
-      <img class="img-responsive" src="{{ site.baseurl }}/public/posts/{{ page.image }}" alt="">
-    </div>
-    <div class="entry-detail">
-      <header>
-        <h2 class="entry-title bottom-0" itemprop="name">{{ page.title }}</h2>
+{% comment %}The intro (up to <!-- more -->) goes above the cover image; the rest of the post below it{% endcomment %}
+{% if content contains '<!-- more -->' %}
+	{% assign post_intro = content | split: '<!-- more -->' | first %}
+	{% assign post_rest = content | remove_first: post_intro | remove_first: '<!-- more -->' %}
+{% else %}
+	{% assign post_intro = '' %}
+	{% assign post_rest = content %}
+{% endif %}
 
-        <div class="entry-info">
-          <span><i class="fa fa-calendar"></i><time itemprop="datePublished" content="{{ page.date | date: '%m-%d-%Y' }}">{{ page.date | date_to_string }}</time></span>
-          <span><i class="fa fa-tags"></i>{% include tags.html tags=page.tags %}</span>
-        </div>
-      </header>
+{% comment %}Show a table of contents when the post has 3+ sections. Decide this at build time, so the layout does not shift when JS fills it in.{% endcomment %}
+{% assign h1_count = post_rest | split: '<h1 id=' | size | minus: 1 %}
+{% assign h2_count = post_rest | split: '<h2 id=' | size | minus: 1 %}
+{% assign toc_heading_count = h1_count | plus: h2_count %}
+{% if toc_heading_count >= 3 %}
+	{% assign post_layout_class = 'post-layout post-layout--toc' %}
+{% else %}
+	{% assign post_layout_class = 'post-layout' %}
+{% endif %}
 
-      <div class="entry-content">
-        <div itemprop="articleBody">
-          {{ content | replace: "<!-- more -->", "" | replace: "<!-- ads -->", "" }}
-        </div>
-      </div>
-    </div>
-  </div>
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+	<meta itemprop="mainEntityOfPage" content="{{ site.url }}{{ page.url }}">
+	<meta itemprop="url" content="{{ site.url }}{{ page.url }}">
+	<meta itemprop="author" content="{{ site.author.name }}">
+	{% if page.image %}<meta itemprop="image" content="{{ site.url }}/public/posts/{{ page.image }}">{% endif %}
 
-  <footer>
-    {% comment %}Show contribute link only for real blog posts (a page can also use post template) {% endcomment %}
-    {% if page.id %}
-      <div class="comment top-30">
-        <p class="comment-text">
-          This post is <a href="https://github.com/matthiasmullie/mullie.eu/blob/main/{{ page.path }}" title="{{ page.title }} on GitHub">on GitHub</a>.
-          If you spot any errors, please send me a <a href="https://github.com/matthiasmullie/mullie.eu/edit/main/{{ page.path }}" title="Edit {{ page.title }} on GitHub">pull request</a> (&amp; credit yourself!)
-        </p>
-      </div>
-    {% endif %}
+	<header class="post-hero">
+		<div class="hex-pattern" aria-hidden="true"></div>
+		<div class="container {{ post_layout_class }}">
+			<div class="post-main">
+				<a class="back-link" href="{{ site.baseurl }}/blog/">{% include icon.html name='arrow-left' icon_size=16 %} All posts</a>
+				<h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+				{% if page.description %}<meta itemprop="description" content="{{ page.description | strip_html | escape }}">{% endif %}
+				<div class="post-meta">
+					<time itemprop="datePublished" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+					<span aria-hidden="true">·</span>
+					<span>{{ post_minutes }} min read</span>
+				</div>
+				{% include tags.html tags=page.tags %}
+			</div>
+		</div>
+	</header>
 
-    {% if page.disqus %}
-    <div id="disqus_thread"></div>
-    <script>
-      var disqus_config = function () {
-        this.page.url = "{{ site.url }}{{ page.url }}";
-        this.page.identifier = "{{ page.url }}";
-      };
-      (function() {
-        var d = document, s = d.createElement('script');
-        s.src = '//mullie.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-      })();
-    </script>
-    {% endif %}
+	<div class="container {{ post_layout_class }} post-content">
+		{% if toc_heading_count >= 3 %}
+			<aside class="post-toc" data-toc hidden>
+				<p class="eyebrow">Table of contents</p>
+				<ol></ol>
+			</aside>
+		{% endif %}
 
-    {% if page.previous or page.next %}
-      <div class="relatepost">
-        <div class="row">
-          <div class="col-md-6">
-            {% if page.previous %}
-            <article itemscope itemtype="https://schema.org/BlogPosting">
-              <meta itemprop="mainEntityOfPage" content="{{ site.url }}{{ page.previous.url }}">
-              {% if page.previous.image %}
-              <meta itemprop="image" content="{{ site.baseurl }}/public/posts/{{ page.previous.image }}">
-              <meta itemprop="thumbnailUrl" content="{{ site.baseurl }}/public/posts/{{ page.previous.image }}">
-              {% endif %}
-              <meta itemprop="description" content="{% if page.previous.description %}{{ page.previous.description | strip_html }}{% else %}{{ site.description | strip_html }}{% endif %}">
-              <meta itemprop="url" content="{{ site.url }}{{ page.previous.url }}">
-              <meta itemprop="headline" content="{{ page.previous.title }}">
-              <meta itemprop="author" content="{{ site.author.name }}">
-              <meta itemprop="datePublished" content="{{ page.previous.date | date: '%m-%d-%Y' }}">
-              <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization" style="display: none">
-                <meta itemprop="name" content="{{ site.title }}">
-                <meta itemprop="logo" content="{{ site.url }}{{ site.image }}">
-              </div>
+		<div class="post-main">
+			{% if post_age >= 5 %}
+				<p class="notice">
+					{% include icon.html name='clock' icon_size=18 %}
+					<span>This post is from {{ post_year }}. The ideas should still hold, but some code, versions or links may have aged.</span>
+				</p>
+			{% endif %}
 
-              <span>Previous Post</span>
-              <h4 itemprop="name"><a href="{{ page.previous.url }}">{{ page.previous.title }}</a></h4>
-            </article>
-            {% endif %}
-          </div>
-          <div class="col-md-6">
-            {% if page.next %}
-            <article itemscope itemtype="https://schema.org/BlogPosting">
-              <meta itemprop="mainEntityOfPage" content="{{ site.url }}{{ page.next.url }}">
-              {% if page.next.image %}
-              <meta itemprop="image" content="{{ site.baseurl }}/public/posts/{{ page.next.image }}">
-              <meta itemprop="thumbnailUrl" content="{{ site.baseurl }}/public/posts/{{ page.next.image }}">
-              {% endif %}
-              <meta itemprop="description" content="{% if page.next.description %}{{ page.next.description | strip_html }}{% else %}{{ site.description | strip_html }}{% endif %}">
-              <meta itemprop="url" content="{{ site.url }}{{ page.next.url }}">
-              <meta itemprop="headline" content="{{ page.next.title }}">
-              <meta itemprop="author" content="{{ site.author.name }}">
-              <meta itemprop="datePublished" content="{{ page.next.date | date: '%m-%d-%Y' }}">
-              <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization" style="display: none">
-                <meta itemprop="name" content="{{ site.title }}">
-                <meta itemprop="logo" content="{{ site.url }}{{ site.image }}">
-              </div>
+			{% if post_intro != '' %}
+				<div class="prose post-intro">
+					{{ post_intro | replace: "<!-- ads -->", "" }}
+				</div>
+			{% endif %}
 
-              <span>Next Post</span>
-              <h4 itemprop="name"><a href="{{ page.next.url }}">{{ page.next.title }}</a></h4>
-            </article>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    {% endif %}
-  </footer>
+			{% if page.image %}
+				<figure class="post-cover">
+					<img src="{{ site.baseurl }}/public/posts/{{ page.image }}" alt="" width="750" height="250">
+				</figure>
+			{% endif %}
+
+			<div class="prose" itemprop="articleBody" data-prose>
+				{{ post_rest | replace: "<!-- ads -->", "" }}
+			</div>
+
+			<footer class="post-footer">
+				{% if page.id %}
+					<p class="post-edit">
+						{% include icon.html name='github' icon_size=18 %}
+						<span>This post is <a href="https://github.com/matthiasmullie/mullie.eu/blob/main/{{ page.path }}">on GitHub</a>. Spotted an error? Send me a <a href="https://github.com/matthiasmullie/mullie.eu/edit/main/{{ page.path }}">pull request</a> (&amp; credit yourself!)</span>
+					</p>
+				{% endif %}
+
+				<div class="author-card card">
+					<img class="author-card-avatar" src="{{ site.baseurl }}/public/assets/images/logo.png" alt="" width="72" height="72" loading="lazy">
+					<div>
+						<p class="eyebrow">By</p>
+						<p class="author-card-name">{{ site.author.name }}</p>
+						<p>{{ site.author.role }} with an appetite for complex problems. Pragmatic jack of all trades who gets things done at {{ site.author.employer }}.</p>
+						<a class="link-arrow" href="{{ site.baseurl }}/about/">More about me {% include icon.html name='arrow-right' icon_size=16 %}</a>
+					</div>
+				</div>
+
+				{% if page.disqus %}
+					<div id="disqus_thread"></div>
+					<script>
+						var disqus_config = function () {
+							this.page.url = "{{ site.url }}{{ page.url }}";
+							this.page.identifier = "{{ page.url }}";
+						};
+						(function() {
+							var d = document, s = d.createElement('script');
+							s.src = '//mullie.disqus.com/embed.js';
+							s.setAttribute('data-timestamp', +new Date());
+							(d.head || d.body).appendChild(s);
+						})();
+					</script>
+				{% endif %}
+			</footer>
+
+			{% if page.previous or page.next %}
+				<nav class="post-pager" aria-label="More posts">
+					{% if page.previous %}
+						<a class="post-pager-link card" href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">
+							{% if page.previous.image %}<img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.previous.image }}" alt="" loading="lazy" width="750" height="250">{% endif %}
+							<span class="post-pager-text">
+								<span class="eyebrow">{% include icon.html name='arrow-left' icon_size=14 %} Previous</span>
+								<span class="post-pager-title">{{ page.previous.title }}</span>
+							</span>
+						</a>
+					{% else %}<span></span>{% endif %}
+					{% if page.next %}
+						<a class="post-pager-link post-pager-link--next card" href="{{ site.baseurl }}{{ page.next.url }}" rel="next">
+							{% if page.next.image %}<img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.next.image }}" alt="" loading="lazy" width="750" height="250">{% endif %}
+							<span class="post-pager-text">
+								<span class="eyebrow">Next {% include icon.html name='arrow-right' icon_size=14 %}</span>
+								<span class="post-pager-title">{{ page.next.title }}</span>
+							</span>
+						</a>
+					{% endif %}
+				</nav>
+			{% endif %}
+		</div>
+	</div>
 </article>

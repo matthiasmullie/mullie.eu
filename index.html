@@ -1,39 +1,133 @@
 ---
-layout: default
+layout: base
 title: Home
-weight: 0
+body_class: page-home
 ---
 
-{% for post in paginator.posts %}
-  {% include post-listing.html post=post %}
-{% endfor %}
+{% assign featured_projects = site.data.projects | where: 'featured', true %}
 
-<div class="pagenavi text-center">
-  <ul>
-    {% if paginator.previous_page %}
-      {% if paginator.page == 2 %}
-        <li><a href="{{ site.baseurl }}/" rel="prev"><i class="fa fa-caret-left"></i></a></li>
-      {% else %}
-        <li><a href="{{ site.baseurl }}/page{{paginator.previous_page}}" rel="prev"><i class="fa fa-caret-left"></i></a></li>
-      {% endif %}
-    {% else %}
-      <li><span class="inactive"><i class="fa fa-caret-left"></i></span></li>
-    {% endif %}
+<section class="hero">
+	<div class="hex-pattern" aria-hidden="true"></div>
+	<div class="hero-glow" aria-hidden="true"></div>
 
-    {% for page in (1..paginator.total_pages) %}
-      {% if page == paginator.page %}
-        <li><span>{{ page }}</span></li>
-      {% elsif page == 1 %}
-        <li><a href="{{ 'index.html' | prepend: site.baseurl | replace: '//', '/' | replace: 'index.html', '' }}">{{ page }}</a></li>
-      {% else %}
-        <li><a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a></li>
-      {% endif %}
-    {% endfor %}
+	<div class="container hero-inner">
+		<div class="hero-copy">
+			<p class="badge">
+				<span class="badge-dot" aria-hidden="true"></span>
+				{{ site.author.role }} · {{ site.author.employer }}
+			</p>
+			<h1 class="hero-title">Hi, I'm Matthias.<br><span class="text-gradient">I build software<br>that holds up.</span></h1>
+			<p class="hero-lead">
+				I'm a software engineer with over a decade of experience across the whole stack and beyond: from architecting systems that scale and wrangling legacy code in numerous technologies, down to discussing UX or product strategy.<br>
+				I care about clean code, pragmatism, and leaving things better than I found them. I like hard problems &amp; simple solutions.
+			</p>
+			<div class="hero-actions">
+				<a class="button button--primary" href="{{ site.baseurl }}/about/">More about me {% include icon.html name='arrow-right' icon_size=18 %}</a>
+				<a class="button button--ghost" href="{{ site.baseurl }}/blog/">Read the blog</a>
+			</div>
+			{% include social.html %}
+		</div>
 
-    {% if paginator.next_page %}
-      <li><a href="{{ site.baseurl }}/page{{paginator.next_page}}" rel="next"><i class="fa fa-caret-right"></i></a></li>
-    {% else %}
-      <li><span class="inactive"><i class="fa fa-caret-right"></i></span></li>
-    {% endif %}
-  </ul>
-</div>
+		<div class="hero-visual" aria-hidden="true">
+			<div class="hex-ring hex-ring--1"></div>
+			<div class="hex-ring hex-ring--2"></div>
+			<img class="hero-avatar" src="{{ site.baseurl }}/public/assets/images/logo.png" alt="" width="220" height="220">
+		</div>
+	</div>
+</section>
+
+<section class="container intermezzo-wrap" aria-label="Away from the keyboard">
+	<div class="intermezzo card card--raised">
+		<div class="intermezzo-copy">
+			<p class="eyebrow">Away from the keyboard</p>
+			<h2 class="intermezzo-title">I play soccer, run marathons &amp; I'm learning to fly.</h2>
+			<p>Add a healthy dose of ADHD, two amazing kids, and a good Belgian beer with friends, and you've got the picture.</p>
+		</div>
+		<div class="intermezzo-hexes" aria-hidden="true">
+			<span class="hex-icon">{% include icon.html name='soccer' icon_size=18 %}</span>
+			<span class="hex-icon hex-icon--muted">{% include icon.html name='activity' icon_size=18 %}</span>
+			<span class="hex-icon">{% include icon.html name='plane' icon_size=18 %}</span>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="work">
+	<div class="container">
+		<header class="section-header reveal">
+			<p class="eyebrow">Selected work</p>
+			<h2 class="section-title">Things I've built for Wikipedia</h2>
+			<p class="section-lead">Wikipedia means a lot to the world, and I'm lucky to help build it. Here are a few things I've worked on.</p>
+		</header>
+
+		<div class="grid grid--2">
+			{% for highlight in site.data.highlights %}
+				<a class="feature-card card reveal" href="{{ highlight.url }}">
+					<span class="hex-icon">{% include icon.html name=highlight.icon icon_size=22 %}</span>
+					<span class="feature-card-org">{{ highlight.org }}</span>
+					<h3 class="feature-card-title">{{ highlight.title }}</h3>
+					<p>{{ highlight.text }}</p>
+					<span class="link-arrow">Learn more {% include icon.html name='arrow-right' icon_size=16 %}</span>
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="section section--alt" id="projects">
+	<div class="container">
+		<header class="section-header section-header--split reveal">
+			<div>
+				<p class="eyebrow">Open source &amp; side projects</p>
+				<h2 class="section-title">Things I've built for fun</h2>
+			</div>
+			<a class="link-arrow" href="{{ site.baseurl }}/projects/">All projects {% include icon.html name='arrow-right' icon_size=16 %}</a>
+		</header>
+
+		<div class="grid grid--4">
+			{% for project in featured_projects %}
+				{% include project-card.html project=project %}
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="section" id="blog">
+	<div class="container">
+		<header class="section-header section-header--split reveal">
+			<div>
+				<p class="eyebrow">Blog</p>
+				<h2 class="section-title">Latest posts</h2>
+			</div>
+			<a class="link-arrow" href="{{ site.baseurl }}/blog/">All posts {% include icon.html name='arrow-right' icon_size=16 %}</a>
+		</header>
+
+		{% assign latest_posts = site.posts | slice: 0, 3 %}
+		{% assign latest_titles = latest_posts | map: 'title' %}
+		<div class="grid grid--3">
+			{% for post in latest_posts %}
+				{% include post-card.html post=post variant='feature' %}
+			{% endfor %}
+		</div>
+
+		<h3 class="subheading reveal">Popular</h3>
+		<div class="grid grid--3">
+			{% for post in site.posts %}
+				{% if site.top_posts contains post.title %}{% unless latest_titles contains post.title %}
+					{% include post-card.html post=post variant='compact' %}
+				{% endunless %}{% endif %}
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="container section section--tight">
+	<div class="cta-band reveal">
+		<div class="hex-pattern hex-pattern--light" aria-hidden="true"></div>
+		<div class="cta-band-copy">
+			<h2>A question, an idea, or just want to say hi?</h2>
+		</div>
+		<div class="cta-band-actions">
+			<a class="button button--light" href="{{ site.baseurl }}/about/#contact">{% include icon.html name='mail' icon_size=18 %} Get in touch</a>
+		</div>
+	</div>
+</section>

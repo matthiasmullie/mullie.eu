@@ -1,61 +1,39 @@
-<div class="comment-form top-30">
-  <div class="heading-area bottom-30">
-    <h3 class="heading">Ask me anything</h3>
-  </div>
+<div class="contact card card--raised">
+	<header class="section-header">
+		<p class="eyebrow">Contact</p>
+		<h2 class="section-title">Ask me anything</h2>
+		<p class="section-lead">A question about a post, a project, or something else entirely? Drop me a line.</p>
+	</header>
 
-  <div id="submitsuccess" class="alert success bottom-30" role="alert" style="display: none;">
-    <p>Thank you for submitting your message!</p>
-  </div>
+	<div class="alert alert--success" data-contact-success role="status" hidden>
+		{% include icon.html name='check' icon_size=18 %}
+		<p>Thank you for your message! I'll get back to you soon.</p>
+	</div>
 
-  <div id="submiterror" class="alert error bottom-30" role="alert" style="display: none;">
-    <p>Something went wrong! Please contact me via the email address listed on <a href="https://github.com/matthiasmullie/">my GitHub profile</a>.</p>
-  </div>
+	<div class="alert alert--error" data-contact-error role="alert" hidden>
+		<p>Something went wrong! Please contact me via the email address listed on <a href="https://github.com/matthiasmullie/">my GitHub profile</a>.</p>
+	</div>
 
-  <form id="contactform" action="#" method="post" class="form">
-    <div class="row form-input">
-      <div class="col-md-4 col-lg-6 field icon-field">
-        <span class="icon"><i class="fa fa-user"></i></span>
-        <input class="input" type="text" name="name" placeholder="Your name" required="required">
-      </div>
-
-      <div class="col-md-4 col-lg-6 field icon-field">
-        <span class="icon"><i class="fa fa-envelope"></i></span>
-        <input type="email" name="email" placeholder="Your email" required="required">
-      </div>
-    </div>
-
-    <textarea class="bottom-20" name="message" placeholder="Your message" cols="30" rows="5" required="required"></textarea>
-    <textarea class="bottom-20" name="address" placeholder="Your address" cols="30" rows="5" tabindex="-1" autocomplete="new-password"></textarea>
-    <button class="button color"><span>Submit</span></button>
-  </form>
+	<form class="contact-form" data-contact-form data-subject="[mullie.eu] Contact form" action="https://post-to-email.onrender.com/" method="post">
+		<div class="form-row">
+			<label class="field">
+				<span class="field-label">Name</span>
+				<input type="text" name="name" autocomplete="name" required>
+			</label>
+			<label class="field">
+				<span class="field-label">Email</span>
+				<input type="email" name="email" autocomplete="email" required>
+			</label>
+		</div>
+		<label class="field">
+			<span class="field-label">Message</span>
+			<textarea name="message" rows="6" required></textarea>
+		</label>
+		{% comment %}Honeypot: hidden from people, but filled in by spam bots{% endcomment %}
+		<label class="contact-honeypot" aria-hidden="true">
+			Address
+			<textarea name="address" tabindex="-1" autocomplete="new-password"></textarea>
+		</label>
+		<button class="button button--primary" type="submit">Send message {% include icon.html name='arrow-right' icon_size=18 %}</button>
+	</form>
 </div>
-
-<script>
-  var $form = $('#contactform');
-
-  $form.submit(function () {
-    var action = 'https://post-to-email.onrender.com/?REDIRECT=&SUBJECT=' + encodeURIComponent('[mullie.eu] Contact form') + '&SENDER=' + encodeURIComponent($form.find('[name=email]').val());
-
-    // hide form & success/error messages while submitting
-    $('#submitsuccess, #submiterror').slideUp();
-    $form.slideUp();
-
-    // submit form
-    $.post(action, $form.serialize())
-      .then(
-        function() {
-          // show form again, with fields blanked out, and show success message
-          $form.slideDown();
-          $form.find('input, textarea').val('');
-          $('#submitsuccess').slideDown();
-        },
-        function() {
-          // display form again and show error message
-          $form.slideDown();
-          $('#submiterror').slideDown();
-        }
-      );
-
-    return false;
-  });
-</script>

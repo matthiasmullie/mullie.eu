@@ -1,0 +1,23 @@
+{% assign project = include.project %}
+<article class="project-card card reveal">
+	<div class="project-card-head">
+		{% if project.image %}
+			<span class="project-card-logo"><img src="{{ site.baseurl }}/public/projects/{{ project.image }}" alt="" loading="lazy"></span>
+		{% else %}
+			<span class="hex-icon hex-icon--muted">{% include icon.html name='code' icon_size=20 %}</span>
+		{% endif %}
+		{% if project.status %}<span class="status">{{ project.status }}</span>{% endif %}
+	</div>
+	<h3 class="project-card-title"><a class="stretched-link" href="{{ project.url }}">{{ project.name }}</a></h3>
+	<p class="project-card-tagline">{{ project.tagline }}</p>
+	<p class="project-card-text">{{ project.text }}</p>
+	{% if include.badges and project.packagist %}
+		<p class="project-card-badges">
+			<img alt="Total downloads" loading="lazy" src="https://img.shields.io/packagist/dt/{{ project.packagist }}?style=flat-square&amp;label=downloads&amp;color=fc7e3f">
+			<img alt="GitHub stars" loading="lazy" src="https://img.shields.io/github/stars/{{ project.github }}?style=flat-square&amp;color=fc7e3f">
+		</p>
+	{% endif %}
+	<ul class="tech-list">
+		{% for tech in project.tech %}<li>{{ tech }}</li>{% endfor %}
+	</ul>
+</article>

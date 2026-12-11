@@ -1,0 +1,5 @@
+- { name: GitHub, icon: github, url: 'https://github.com/matthiasmullie' }
+- { name: LinkedIn, icon: linkedin, url: 'https://www.linkedin.com/in/matthiasmullie' }
+- { name: Stack Overflow, icon: stackoverflow, url: 'https://stackoverflow.com/users/802993/matthiasmullie' }
+- { name: Instagram, icon: instagram, url: 'https://www.instagram.com/matthiasmullie/' }
+- { name: Strava, icon: strava, url: 'https://www.strava.com/athletes/10962620' }

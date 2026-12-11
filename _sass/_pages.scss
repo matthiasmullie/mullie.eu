@@ -1,0 +1,719 @@
+// Home hero
+.hero {
+	position: relative;
+	padding: clamp(48px, 8vw, 104px) 0 120px;
+	overflow: hidden;
+}
+
+.hero .hex-pattern {
+	-webkit-mask-image: radial-gradient(ellipse 60% 80% at 78% 40%, #000 0%, transparent 70%);
+	mask-image: radial-gradient(ellipse 60% 80% at 78% 40%, #000 0%, transparent 70%);
+}
+
+.hero-glow {
+	position: absolute;
+	top: -10%;
+	right: -10%;
+	width: 70%;
+	height: 120%;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 60% 40%, rgba(252, 126, 63, 0.35), transparent 45%),
+		radial-gradient(circle at 40% 70%, rgba(239, 90, 95, 0.18), transparent 40%);
+	opacity: var(--glow-opacity);
+	filter: blur(20px);
+}
+
+.hero-inner {
+	position: relative;
+	display: grid;
+	align-items: center;
+	gap: 48px;
+}
+
+@media (min-width: $bp-md) {
+	.hero-inner {
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	}
+}
+
+.hero-title {
+	margin: 24px 0 20px;
+	font-size: clamp(2.375rem, 1.4rem + 3.6vw, 4rem);
+	line-height: 1.05;
+	letter-spacing: -0.035em;
+}
+
+.hero-lead {
+	max-width: 580px;
+	font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+	color: var(--text-muted);
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 32px 0 28px;
+}
+
+.hero-visual {
+	position: relative;
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	max-width: 420px;
+	width: 100%;
+	margin: 0 auto;
+}
+
+.hero-visual > * {
+	grid-area: 1 / 1;
+}
+
+.hex-ring {
+	width: 100%;
+	height: 100%;
+	background: url($hex-outline) center / contain no-repeat;
+}
+
+.hex-ring--1 {
+	opacity: 0.55;
+	animation: spin 60s linear infinite;
+}
+
+.hex-ring--2 {
+	width: 78%;
+	height: 78%;
+	opacity: 0.35;
+	transform: rotate(30deg);
+	animation: spin 45s linear infinite reverse;
+}
+
+.hero-avatar {
+	width: 62%;
+	filter: drop-shadow(0 28px 40px rgba(252, 126, 63, 0.35)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
+	animation: float 7s ease-in-out infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-12px); }
+}
+
+@media (max-width: $bp-md - 1px) {
+	.hero-visual {
+		order: -1;
+		max-width: 240px;
+	}
+}
+
+// Personal intermezzo, overlapping the bottom of the hero
+.intermezzo-wrap {
+	position: relative;
+	z-index: 2;
+	margin-top: -64px;
+}
+
+.intermezzo {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px 32px;
+	padding: clamp(24px, 4vw, 40px);
+	border-radius: var(--radius-lg);
+}
+
+.intermezzo-title {
+	font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+}
+
+.intermezzo-copy p:not(.eyebrow) {
+	margin-top: 8px;
+	color: var(--text-muted);
+	// If the line does wrap, split it into 2 lines of similar length
+	text-wrap: balance;
+}
+
+// Three hexagons in a small honeycomb: two on top, one below in between
+.intermezzo-hexes {
+	display: grid;
+	grid-template-columns: repeat(2, 40px);
+	gap: 0 5px;
+	flex-shrink: 0;
+}
+
+.intermezzo-hexes .hex-icon {
+	width: 40px;
+	height: 45px;
+}
+
+.intermezzo-hexes .hex-icon:last-child {
+	grid-column: 1 / -1;
+	justify-self: center;
+	margin-top: -7px;
+}
+
+@media (max-width: $bp-sm - 1px) {
+	.intermezzo-hexes {
+		display: none;
+	}
+}
+
+// Generic page header
+.page-hero {
+	position: relative;
+	padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 64px);
+	overflow: hidden;
+	background: linear-gradient(to bottom, var(--surface-2), var(--bg));
+	border-bottom: 1px solid var(--border);
+}
+
+.page-hero .container {
+	position: relative;
+}
+
+.page-hero--center {
+	text-align: center;
+}
+
+.page-hero--center .hero-actions {
+	justify-content: center;
+}
+
+.page-title {
+	font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.375rem);
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.page-hero .lead {
+	margin-top: 16px;
+}
+
+.page-hero--center .lead {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+// On its own line, also when followed by inline content like .eyebrow
+.back-link {
+	display: flex;
+	width: fit-content;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 24px;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.back-link:hover svg {
+	transform: translateX(-3px);
+}
+
+.back-link svg {
+	transition: transform 0.2s var(--ease);
+}
+
+.page-content {
+	padding-top: 48px;
+	padding-bottom: 96px;
+}
+
+// Post
+.post-hero {
+	position: relative;
+	padding: clamp(40px, 6vw, 72px) 0 40px;
+	overflow: hidden;
+}
+
+.post-hero .container {
+	position: relative;
+}
+
+.post-title {
+	font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem);
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.post-hero .lead {
+	margin-top: 20px;
+}
+
+.post-hero .post-meta {
+	margin-top: 28px;
+	font-size: 0.9375rem;
+	color: var(--text-muted);
+}
+
+.post-hero .tag-list {
+	margin-top: 16px;
+}
+
+.post-intro {
+	margin-bottom: 40px;
+}
+
+.post-cover {
+	margin: 0 0 56px;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--image-backdrop);
+	box-shadow: var(--shadow-xl);
+}
+
+.post-cover img {
+	display: block;
+	width: 100%;
+	filter: var(--image-filter);
+}
+
+// Extend beyond the text column, like code blocks do
+@media (min-width: $bp-md) {
+	.post-cover {
+		margin-left: -24px;
+		margin-right: -24px;
+	}
+}
+
+// One centered column for the intro, cover image & text
+.post-layout {
+	display: grid;
+	justify-content: center;
+	grid-template-columns: minmax(0, var(--post-width));
+	gap: 48px;
+}
+
+.post-main {
+	min-width: 0;
+}
+
+.post-toc {
+	display: none;
+}
+
+// TOC | intro, cover image & text. The header uses the same grid to line up with the text.
+@media (min-width: $bp-lg) {
+	.post-layout--toc {
+		grid-template-columns: 220px minmax(0, 1fr);
+	}
+
+	.post-layout--toc .post-main {
+		grid-column: 2;
+	}
+
+	.post-toc:not([hidden]) {
+		display: block;
+		position: sticky;
+		top: calc(var(--header-height) + 32px);
+		align-self: start;
+		max-height: calc(100vh - var(--header-height) - 64px);
+		overflow-y: auto;
+	}
+}
+
+.post-toc ol {
+	margin: 0;
+	padding: 0 0 0 2px;
+	list-style: none;
+	border-left: 1px solid var(--border);
+}
+
+.post-toc a {
+	display: block;
+	margin-left: -1px;
+	padding: 6px 0 6px 14px;
+	border-left: 2px solid transparent;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: var(--text-subtle);
+}
+
+.post-toc a:hover {
+	color: var(--text);
+}
+
+.post-toc-depth-1 a {
+	padding-left: 28px;
+	font-size: 0.8125rem;
+}
+
+.post-toc-depth-2 a {
+	padding-left: 42px;
+	font-size: 0.8125rem;
+}
+
+.post-toc a.is-active {
+	border-left-color: var(--accent);
+	color: var(--text);
+	font-weight: 500;
+}
+
+.post-footer {
+	display: grid;
+	gap: 32px;
+	margin-top: 56px;
+	padding-top: 32px;
+	border-top: 1px solid var(--border);
+}
+
+.post-edit {
+	display: flex;
+	gap: 12px;
+	font-size: 0.9375rem;
+	color: var(--text-muted);
+}
+
+.post-edit svg {
+	margin-top: 3px;
+}
+
+.author-card {
+	display: flex;
+	gap: 20px;
+	padding: 24px;
+	background: var(--gradient-soft), var(--surface);
+}
+
+.author-card-avatar {
+	width: 72px;
+	height: 72px;
+	flex-shrink: 0;
+	filter: drop-shadow(0 6px 12px rgba(252, 126, 63, 0.3));
+}
+
+.author-card .eyebrow {
+	margin-bottom: 2px;
+	font-size: 0.75rem;
+}
+
+.author-card-name {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.author-card p:not(.eyebrow):not(.author-card-name) {
+	margin: 6px 0 10px;
+	color: var(--text-muted);
+	font-size: 0.9375rem;
+}
+
+.post-pager {
+	display: grid;
+	gap: 16px;
+	margin-top: 48px;
+}
+
+@media (min-width: $bp-sm) {
+	.post-pager {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+// Fixed height, with the thumbnail filling the card's outer side up to its border
+.post-pager-link {
+	display: flex;
+	align-items: stretch;
+	height: 125px;
+	overflow: hidden;
+}
+
+.post-pager-link--next {
+	flex-direction: row-reverse;
+	text-align: right;
+}
+
+.post-pager-thumb {
+	flex-shrink: 0;
+	width: 160px;
+	height: 100%;
+	object-fit: cover;
+	border-right: 1px solid var(--border);
+	background: var(--image-backdrop);
+	filter: var(--image-filter);
+	transition: transform 0.6s var(--ease);
+}
+
+.post-pager-link--next .post-pager-thumb {
+	border-right: 0;
+	border-left: 1px solid var(--border);
+}
+
+.post-pager-link:hover .post-pager-thumb {
+	transform: scale(1.05);
+}
+
+.post-pager-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+	min-width: 0;
+	padding: 12px 20px;
+}
+
+.post-pager-link--next .post-pager-text {
+	align-items: flex-end;
+}
+
+.post-pager-link .eyebrow {
+	margin: 0;
+	font-size: 0.75rem;
+}
+
+.post-pager-title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.0625rem;
+	line-height: 1.35;
+	color: var(--text);
+}
+
+// About
+.about-hero-inner {
+	position: relative;
+	display: grid;
+	align-items: center;
+	gap: 40px;
+}
+
+@media (min-width: $bp-md) {
+	.about-hero-inner {
+		grid-template-columns: 280px minmax(0, 1fr);
+		gap: 64px;
+	}
+}
+
+.about-photo {
+	width: min(280px, 70vw);
+	filter: drop-shadow(0 24px 36px rgba(252, 126, 63, 0.3)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+}
+
+.about-photo-frame {
+	padding: 6px;
+	clip-path: $hex-clip;
+	background: var(--gradient);
+	aspect-ratio: 0.866;
+}
+
+.about-photo-frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	clip-path: $hex-clip;
+}
+
+.about-layout {
+	display: grid;
+	gap: 48px;
+}
+
+@media (min-width: $bp-md) {
+	.about-layout {
+		grid-template-columns: minmax(0, 1fr) 360px;
+		gap: 64px;
+	}
+
+	.about-aside {
+		position: sticky;
+		top: calc(var(--header-height) + 32px);
+		align-self: start;
+	}
+}
+
+// Wide: room for the full-size (40px) social buttons in the fact card
+@media (min-width: $bp-lg) {
+	.about-layout {
+		grid-template-columns: minmax(0, 1fr) 400px;
+	}
+}
+
+.fact-card {
+	padding: 28px;
+}
+
+.facts {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 24px;
+}
+
+.facts div {
+	display: grid;
+	gap: 2px;
+}
+
+.facts dt {
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-subtle);
+}
+
+.facts dd {
+	margin: 0;
+	font-weight: 500;
+}
+
+// Timeline
+.timeline {
+	position: relative;
+	display: grid;
+	gap: 24px;
+	margin: 0;
+	padding: 0 0 0 40px;
+	list-style: none;
+}
+
+.timeline::before {
+	content: '';
+	position: absolute;
+	top: 12px;
+	bottom: 12px;
+	left: 11px;
+	width: 2px;
+	background: linear-gradient(to bottom, var(--accent), var(--border-strong) 80%);
+	border-radius: 2px;
+}
+
+.timeline-item {
+	position: relative;
+}
+
+.timeline-marker {
+	position: absolute;
+	top: 24px;
+	left: -40px;
+	width: 24px;
+	height: 27px;
+	clip-path: $hex-clip;
+	background: var(--gradient);
+	box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline-item:not(:first-child) .timeline-marker {
+	background: var(--surface-3);
+}
+
+.timeline-card {
+	padding: 24px 28px;
+}
+
+.timeline-period {
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--accent-strong);
+
+	@include dark {
+		color: var(--accent);
+	}
+}
+
+.timeline-role {
+	margin-top: 4px;
+	font-size: 1.25rem;
+}
+
+.timeline-org {
+	margin: 2px 0 12px;
+	font-size: 0.9375rem;
+	color: var(--text-subtle);
+}
+
+.timeline-card p:last-child:not(.timeline-org) {
+	color: var(--text-muted);
+}
+
+// Places map
+.mini-stats {
+	display: flex;
+	gap: 32px;
+	margin: 0;
+}
+
+.mini-stats div {
+	display: flex;
+	flex-direction: column-reverse;
+}
+
+.mini-stats dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 2.25rem;
+	font-weight: 700;
+	line-height: 1;
+	background: var(--gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.mini-stats dt {
+	font-size: 0.875rem;
+	color: var(--text-muted);
+}
+
+.map-frame {
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	padding: 6px;
+}
+
+.map {
+	height: clamp(380px, 60vh, 620px);
+	border-radius: calc(var(--radius-lg) - 6px);
+	background: var(--surface-2);
+	// The Google Maps controls & info window are always light. Without this,
+	// they inherit the dark color-scheme and get light icons on a white surface
+	color-scheme: light;
+}
+
+// Info window close icon: make sure it stays dark on the white dialog
+.map .gm-ui-hover-effect > span {
+	background-color: #1f2329 !important;
+}
+
+// Info window header: center the name vertically next to the close button
+.map .gm-style-iw-chr {
+	align-items: center;
+}
+
+.map .gm-style-iw-ch {
+	padding-top: 0;
+}
+
+.map .gm-style-iw-c {
+	padding-bottom: 0;
+	padding-right: 0;
+}
+
+.map-fallback {
+	padding: 24px;
+	color: var(--text-muted);
+}
+
+.map-info {
+	font-family: var(--font-body);
+	font-weight: 600;
+	color: #1f2329;
+}
+
+.post-content {
+	padding-bottom: 96px;
+}

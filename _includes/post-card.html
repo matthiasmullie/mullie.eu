@@ -1,0 +1,30 @@
+{% assign post = include.post %}
+{% assign post_minutes = post.content | number_of_words | divided_by: 150 | at_least: 1 %}
+<article class="post-card{% if include.variant %} post-card--{{ include.variant }}{% endif %} card reveal" itemscope itemtype="https://schema.org/BlogPosting">
+	<meta itemprop="url" content="{{ site.url }}{{ post.url }}">
+	<meta itemprop="author" content="{{ site.author.name }}">
+	{% if post.image %}
+		<a class="post-card-media" href="{{ site.baseurl }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+			<img src="{{ site.baseurl }}/public/posts/{{ post.image }}" alt="" loading="lazy" itemprop="image" width="750" height="250">
+		</a>
+	{% endif %}
+	<div class="post-card-body">
+		<div class="post-meta">
+			<time itemprop="datePublished" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+			<span aria-hidden="true">·</span>
+			<span>{{ post_minutes }} min read</span>
+		</div>
+		<h3 class="post-card-title" itemprop="headline"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+		{% unless include.variant == 'compact' %}
+			{% comment %}The intro is the post's content up to <!-- more -->; the description is for meta tags only{% endcomment %}
+			<div class="post-card-excerpt">
+				{% if post.content contains '<!-- more -->' %}
+					{{ post.content | split: '<!-- more -->' | first }}
+				{% else %}
+					<p>{{ post.content | strip_html | truncatewords: 40 }}</p>
+				{% endif %}
+			</div>
+		{% endunless %}
+		{% include tags.html tags=post.tags %}
+	</div>
+</article>

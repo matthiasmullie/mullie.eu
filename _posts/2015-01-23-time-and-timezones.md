@@ -3,7 +3,7 @@ layout: post
 title: Time & timezones
 image: timezones.png
 description: If you've ever been in a different timezone than someone you want to communicate with, you'll know how annoying daylight saving times & timezones make it to coordinate time. Dealing with time isn't necessarily difficult, you just have to be consistent.
-tags: [ time, php, mysql ]
+tags: [ time, PHP, MySQL ]
 ---
 
 If you've ever been far away from someone you want to communicate with, you'll

@@ -3,7 +3,7 @@ layout: post
 title: How to prevent form spam
 image: spam.png
 description: Preventing common spam really isn't all that hard, so I figured I'd write down a couple of techniques that should be useful for any contact form, comments section or really any form that accepts user input. While there's no silver bullet against spam bots, it's easy enough to make it inconvenient enough for spammers to bother.
-tags: [ spam, forms, javascript ]
+tags: [ spam, forms, JavaScript ]
 ---
 
 After publishing a quick little project to
@@ -138,6 +138,7 @@ exclude a (minor) subset of valid users.*
 Let's walk through how we could improve a simple form like this, where all the info required for
 successful submission is right there for everyone to read:
 
+**index.html**
 ```html
 <form action="https://post-to-form.my-server.com/?SUBJECT=Contact%20form" method="post">
     <input type="email" name="SENDER" placeholder="Your email" required="required" />
@@ -154,6 +155,7 @@ successful submission is right there for everyone to read:
 
 Instead of including the form `action` in the HTML, we'll let JavaScript fill that out:
 
+**index.html**
 ```html
 <form action="#" method="post">
     <input type="email" name="SENDER" placeholder="Your email" required="required" />
@@ -176,6 +178,7 @@ They'll also need to process a script.
 A step up from here would be to move the script into a separate file, also requiring bots to
 download and process additional resources:
 
+**index.html**
 ```html
 <script src="script.js"></script>
 <form action="#" method="post">
@@ -198,6 +201,7 @@ Alright, by now, we've moved some key piece of information around to make it unl
 able to work with it, but it's still there, and sufficiently advanced bots may still find it.
 Let's make that a little harder by obfuscating that data:
 
+**index.html**
 ```html
 <script src="script.js"></script>
 <form action="?SUBJECT=Contact%20form" method="post">
@@ -239,6 +243,7 @@ read the post-script-execution DOM.
 So, let's not fill out that form `action`, but let JavaScript submit the form after having interacted
 with the "submit" button:
 
+**index.html**
 ```html
 <script src="script.js"></script>
 <form action="?SUBJECT=Contact%20form">
@@ -276,6 +281,7 @@ filled out programmatically.
 
 Let's do both:
 
+**index.html**
 ```html
 <script src="script.js"></script>
 <form action="?SUBJECT=Contact%20form">
@@ -337,8 +343,9 @@ to Belgians.
 To the best of my knowledge, all Belgian postal codes are a sequence of 4 digits, so we could do
 something like this:
 
+**index.html**
 ```html
-<form action="https://post-to-form.my-server.com/?SUBJECT=Contact%20form" method="post">
+<form action="https://post-to-form.my-server.com/form.php?SUBJECT=Contact%20form" method="post">
     <input type="email" name="SENDER" placeholder="Your email" required="required" />
     <input type="text" name="name" placeholder="Your name" required="required" />
     <input type="text" name="postal_code" placeholder="Your postal code" required="required" />
@@ -347,6 +354,7 @@ something like this:
 </form>
 ```
 
+**form.php**
 ```php
 if (!preg_match('/^\d{4}$/', $_POST['postal_code'])) {
     // the postal code entered is not 4 digits, therefore the input is invalid

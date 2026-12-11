@@ -3,7 +3,7 @@ layout: post
 title: Measuring software coupling
 image: coupling.png
 description: Coupling is about how objects in your application are connected. Which objects depend on which, and how does that affect the entire system's stability?
-tags: [ metrics, php ]
+tags: [ metrics, PHP ]
 ---
 
 Coupling is about how objects in your application are connected: which objects
