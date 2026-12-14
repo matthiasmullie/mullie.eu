@@ -142,8 +142,10 @@
 
 			var submitButton = contactForm.querySelector('button[type=submit]'),
 				action = contactForm.action +
-					'?REDIRECT=&SUBJECT=' + encodeURIComponent(contactForm.getAttribute('data-subject')) +
-					'&SENDER=' + encodeURIComponent(contactForm.elements.email.value);
+					'?REDIRECT=' +
+					'&SUBJECT=' + encodeURIComponent(contactForm.getAttribute('data-subject')) +
+					'&SENDER=' + encodeURIComponent(contactForm.elements.name.value + ' <noreply@mullie.eu>') +
+					'&REPLY_TO=' + encodeURIComponent(contactForm.elements.email.value);
 
 			successNode.hidden = true;
 			errorNode.hidden = true;
