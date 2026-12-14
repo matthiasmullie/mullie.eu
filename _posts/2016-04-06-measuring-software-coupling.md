@@ -11,7 +11,7 @@ depend on which, and how does that affect the entire system's stability?
 
 An application has tight coupling when a lot of components depend on each other.
 This should usually be avoided because a change in 1 place can cause issues in
-any of its dependencies.
+any of its dependents.
 
 So what does coupling tell you about your classes?
 
@@ -54,7 +54,7 @@ parent classes/interfaces or parameter/variable types)*, a class becomes:
 * Brittle (because changes in those dependencies may cause errors)
 
 High efferent coupling is an excellent indicator that a class is probably doing
-more than it should. Ideally, a class only has a [single responsibility](https://nl.wikipedia.org/wiki/SOLID).
+more than it should. Ideally, a class only has a [single responsibility](https://en.wikipedia.org/wiki/SOLID).
 An unfocused class like that can usually be decomposed into multiple smaller
 classes with a single responsibility.
 

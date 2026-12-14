@@ -117,7 +117,7 @@ the 80s.
 
 A low maintainability index is a clear indicator of worrisome code. If you're
 going to build something that touches that code, it's likely going to take
-longer, with a much greater likelihood of bugs. Code with a high maintainability
+longer, with a much greater likelihood of bugs. Code with a low maintainability
 index is in dire need of refactoring.
 
 If you're interested in finding the complexity hotspots in your projects, head

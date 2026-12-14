@@ -32,7 +32,7 @@ Still, that doesn't mean one must just accept and forever be stuck in the old wa
 When starting [a new, frontend-heavy project](https://commons.wikimedia.org/wiki/Commons:Structured_data),
 we could've stayed with the existing status-quo (and almost did), but there was a strong
 desire for a more modern approach.
-This, however, was is the situation we were in:
+This, however, was the situation we were in:
 
 - [broad browser support](https://www.mediawiki.org/wiki/Compatibility#Browsers);
   inability to use state-of-the-art JavaScript features
@@ -261,7 +261,7 @@ Let's imagine having a simple form with a couple of input fields and a couple of
   - rescales/optimizes it, and
   - returns a link to the thumbnail
 
-Let's imagine a scenario where a user has selected their image, which kicks of an
+Let's imagine a scenario where a user has selected their image, which kicks off an
 asynchronous API call.
 Our user is on a really slow connection, so it takes a couple of seconds for the response
 to come back.
@@ -328,10 +328,11 @@ Component.prototype.getTemplateData = function ( state ) {
  * @return {jQuery.Promise}
  */
 Component.prototype.setState = function ( state ) {
-    var deferred = $.Deferred();
+    var self = this,
+        deferred = $.Deferred();
 
     // add the newest state changes - expanding on previous (if any)
-    // changes that have no yet been rendered (because previous render
+    // changes that have not yet been rendered (because previous render
     // was still happening, possibly)
     this.pendingState = $.extend( {}, this.pendingState, state );
 
@@ -433,9 +434,12 @@ Implementation.prototype.getTemplateData = function ( state ) {
     // then resolve with data required for template
     return fetch( '/api/thumbnail/' + state.name )
         .then( function ( response ) {
+            return response.json();
+        } )
+        .then( function ( data ) {
             return {
                 name: state.name,
-                thumbnail: response.thumbnail
+                thumbnail: data.thumbnail
             }
         } );
 };
@@ -507,7 +511,7 @@ Component.prototype.renderInternal = function ( data ) {
 };
 
 /**
- * Returns a promise that will resolve with the jQuery $element
+ * Returns a promise that will resolve with the jQuery $container
  * as soon as it is done rendering.
  *
  * @private
@@ -543,7 +547,7 @@ Component.prototype.render = function ( data ) {
             //   holds a couple of nodes that we will want to keep in the new version
             // - $rendered: is the newly rendered version for the current state, but
             //   a few nodes are missing
-            // - nodesToPreserve: the aray of nodes that we will want in the new
+            // - nodesToPreserve: the array of nodes that we will want in the new
             //   version, but can't detach from or move within self.$container (they
             //   may lose state)
             // in short: we'll have to remove all nodes from self.$container that are
@@ -659,7 +663,7 @@ Component.prototype.rebuildDOM = function ( oldContainer, newContainer, preserve
             // we must not try to merge old & new nodes, this is the exact
             // right node - it was passed into the template as such
             oldNode.parentNode.replaceChild( newNode, oldNode );
-            preservedNodes.splice( preservedNodes.indexOf( oldNode ), 1 );
+            preservedNodes.splice( preservedNodes.indexOf( newNode ), 1 );
         } else if ( this.isEqualNodeAndProps( oldNode, newNode ) ) {
             // this node is identical, there's nothing we need to do here,
             // we can simply keep our old node
@@ -669,8 +673,8 @@ Component.prototype.rebuildDOM = function ( oldContainer, newContainer, preserve
             // we don't want to simply swap out these nodes, because then we
             // could lose context (e.g. focus state or input values), so let's
             // just try to apply the new characteristics on to the existing nodes
-            for ( i = 0; i < oldNode.attributes.length; i++ ) {
-                oldNode.removeAttribute( oldNode.attributes[ i ].name );
+            while ( oldNode.attributes.length ) {
+                oldNode.removeAttribute( oldNode.attributes[ 0 ].name );
             }
             for ( i = 0; i < newNode.attributes.length; i++ ) {
                 oldNode.setAttribute(
@@ -757,7 +761,7 @@ Component.prototype.extractParamDOMNodes = function ( data ) {
                         originals.push( node );
                         // only clone nodes that are currently rendered - others
                         // should actually render the real nodes (not clones)
-                        if ( self.$element.find( node ).length > 0 ) {
+                        if ( self.$container.find( node ).length > 0 ) {
                             result[ key ].push( node.cloneNode( true ) );
                         } else {
                             result[ key ].push( node );

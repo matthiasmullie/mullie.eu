@@ -18,7 +18,7 @@ Obviously, you will need more infrastructure as you grow. You'll need more machi
 
 # Introduction
 
-*Imagine a self-sufficient village of 1000 inhabitants that grows to a population of a million. While the initial power supply network was state of the art, it was not quite fit for this magnitude. In order to service more residents, your power plant will need to both produce more power.*
+*Imagine a self-sufficient village of 1000 inhabitants that grows to a population of a million. While the initial power supply network was state of the art, it was not quite fit for this magnitude. In order to service more residents, your power plant will need to produce more power.*
 
 
 ## Horizontal & vertical
@@ -43,9 +43,9 @@ Write-heavy applications will need even more careful planning. Not only will the
 
 ## Application & storage servers
 
-Applications servers are the ones hosting your PHP, Python, ... code. Those aren't really that hard to scale: code doesn't typically change based on user-input (that stuff is in the database). If you run your code on machine A or machine B, it will do the exact same thing.
+Application servers are the ones hosting your PHP, Python, ... code. Those aren't really that hard to scale: code doesn't typically change based on user-input (that stuff is in the database). If you run your code on machine A or machine B, it will do the exact same thing.
 
-Scaling your code is just as easy as adding it to more machines. Put your code on 10 machines with a load balancer in front of them to evenly distribute the requests to all 10 machines, and you're now able to handle 10x as much traffic. The important thing in you application is that it's as effective as possible, and actually able to handle lots of requests.
+Scaling your code is just as easy as adding it to more machines. Put your code on 10 machines with a load balancer in front of them to evenly distribute the requests to all 10 machines, and you're now able to handle 10x as much traffic. The important thing in your application is that it's as effective as possible, and actually able to handle lots of requests.
 
 The issues on storage are completely different. Well, the read-issues are comparable (have enough copies on enough machines) - the write issues require hard thinking about how, exactly, you'll store your data.
 
@@ -128,7 +128,7 @@ As your database grows, you might consider moving some problematic tables to the
 
 ## Sharding
 
-Instead of distributing specific tables over several machines (which causes JOIN issues), you're often better of finding a common shared column, by which you decide how to distribute your data.
+Instead of distributing specific tables over several machines (which causes JOIN issues), you're often better off finding a common shared column, by which you decide how to distribute your data.
 
 You could have multiple database servers, each of which have the full database schema. But every server will hold different data.
 
@@ -169,4 +169,4 @@ Network requests are usually not really considered but can drastically slow down
 
 Although probably very little, connecting to other servers takes time. Try to make as few database & cache requests as possible. That's especially important for cache requests, as they are often thought of as very cheap. Your cache server will be very quick to respond, but if you ask for hundreds of cached values, the time spent connecting to the cache server accumulates.
 
-If possible, you could attempt to request your data in bulk. This means fetching multiple cache keys in once. Or fetching all columns from a table at once if you know you'll be querying for a particular column in function A and another in function B.
+If possible, you could attempt to request your data in bulk. This means fetching multiple cache keys at once. Or fetching all columns from a table at once if you know you'll be querying for a particular column in function A and another in function B.

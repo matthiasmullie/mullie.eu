@@ -38,14 +38,14 @@ complexity and even get rid of some quite regularly. But there was no progress!
 And not just on the maintainability index, all other metrics revealed the same
 pattern. **Have I not improved?**
 
-So I decided to check out some programmers I've worked with for awhile and have
+So I decided to check out some programmers I've worked with for a while and have
 seen grow. And much to my surprise: nothing! No progress. The charts are flat.
 
 *If you're curious about your own progress, head on over to
 [Cauditor](https://www.cauditor.org/user/progress) and let me know what yours
 looks like!*
 
-Then maybe these metrics are useless on a individual, per-commit level? Well...
+Then maybe these metrics are useless on an individual, per-commit level? Well...
 
 # Different characteristics
 

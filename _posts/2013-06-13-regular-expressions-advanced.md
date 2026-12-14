@@ -110,7 +110,7 @@ Caution: by default, you're limited to using 1 particular name only once per reg
 # Conditional subpatterns
 [PHP Docs](https://www.php.net/manual/en/regexp.reference.conditional.php)
 
-Conditional subpatterns provide if-then(-else) constructions withing a regular expression: if a certain condition is matched, only then should a certain pattern be executed (and optionally, otherwise another pattern should be executed).
+Conditional subpatterns provide if-then(-else) constructions within a regular expression: if a certain condition is matched, only then should a certain pattern be executed (and optionally, otherwise another pattern should be executed).
 
 `(?(condition)yes-pattern)` or `(?(condition)yes-pattern|no-pattern)`
 
@@ -123,11 +123,11 @@ The more complicated these concepts get, the harder it becomes to come up with a
 ```php
 $test = '
 @import url("path/to/my/first/style.css");
-@import "path/to/my/second/style.css");
+@import "path/to/my/second/style.css";
 ';
 ```
 
-Both with and without `url()` enclosure constitute a valid `@import` statement, which makes is slightly harder to match the patch in a single regex. Let's try though:
+Both with and without `url()` enclosure constitute a valid `@import` statement, which makes it slightly harder to match the path in a single regex. Let's try though:
 
 ```php
 if(preg_match_all('/@import (url\()?"(.*?)"(?(1)\))/', $test, $matches)) {
@@ -170,7 +170,7 @@ To better illustrate the concept, let's pretend we're looking for all currencies
 
 There are 4 assertions: positive lookahead (= followed by a certain pattern), negative lookahead (= not followed by a certain pattern), positive lookbehind (= preceded by a certain pattern), and negative lookbehind (= not preceded by a certain pattern).
 
-Assertions are not being captured, and as a result can not be referenced.
+Assertions are not being captured, and as a result cannot be referenced.
 
 ## Lookahead
 
@@ -182,8 +182,8 @@ Assertions are not being captured, and as a result can not be referenced.
 * Positive: `(?<=pattern)`,
 * Negative: `(?<!pattern)`
 
-**Caution**: in PHP, lookbehind assertions must be fixed in length, otherwise you'll be greeted with a `Warning: Compilation failed: lookbehind assertion is not fixed length`.
-Fixed length means that you must avoid the use of non-fixed quantifiers, like `*`, `+`, `?` or `{1,2}`. In lookahead assertions, it is perfectly acceptable to use variable-length quantifiers, e.g. `(?=.*?blah)`, but in lookbehind assertions, you can not. Well, not in PHP.
+**Note**: in older versions of PHP, lookbehind assertions had to be fixed in length, or you'd be greeted with a `Warning: Compilation failed: lookbehind assertion is not fixed length`.
+Fixed length means that you must avoid the use of non-fixed quantifiers, like `*`, `+`, `?` or `{1,2}`. In lookahead assertions, it is perfectly acceptable to use variable-length quantifiers, e.g. `(?=.*?blah)`. Recent PHP versions now also support variable-length lookbehind assertions, so long as they're bounded: `?` and `{1,2}`, for example, are fine; `*` or `+` are not.
 
 ## Example
 

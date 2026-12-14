@@ -10,9 +10,8 @@ If you've ever been far away from someone you want to communicate with, you'll
 know how annoying daylight saving times & timezones make it to coordinate time
 across the world.
 
-You don't want your users to have to have to reason about that, so you'll have
-to make your application do the work for them & display them the time at their
-location.
+You don't want your users to have to reason about that, so you'll have to make
+your application do the work for them & display them the time at their location.
 
 Dealing with time isn't necessarily difficult, you just have to be consistent.
 
@@ -26,22 +25,22 @@ of the time. We could even get their time in JavaScript (`new Date().getTimezone
 and pass that to the backend application. But usually you'll just ask them &
 store it with the rest of their account information.
 
-We now know that Jesse's in Australia/Sydney (GMT+10:00) and Alex in
+We now know that Jesse's in Australia/Sydney (GMT+11:00) and Alex in
 Europe/Brussels (GMT+01:00). And our web server is in
-America/Los_Angeles (GMT-08:00)
+America/Los_Angeles (GMT-08:00).
 
 # Pick a standard time
 
 ... and stick with it!
 
-Suppose Jesse's up late and leaves a comment on our website at 10:30PM (22:30).
+Suppose Jesse's up late and leaves a comment on our website at 11:30PM (23:30).
 Don't save that time to your database! For Alex, who reads the comment a couple
 of minutes later, it's only just after 01:30PM (13:30). Alex is about to freak
 out about seeing comments from the future!
 
 Alex disagrees with time-traveling Jesse and immediately replies, at 01:35PM
 (13:35). Jesse sees the comment and is confused how the reply to her comment
-(at 01:35PM) is actually older than her initial comment (which was at 10:30PM).
+(at 01:35PM) is actually older than her initial comment (which was at 11:30PM).
 
 We don't want none of that witchcraft!
 
@@ -49,7 +48,7 @@ We don't want none of that witchcraft!
 
 Instead of storing a time relative to the users, let your application generate
 the time. The time on the server will always be consistent, relative to whatever
-timezone it's configured at (e.g. UTC)
+timezone it's configured at (e.g. UTC).
 
 For PHP, that's the `date.timezone` in php.ini. Or you can set it on a
 per-application level like this:
@@ -58,7 +57,7 @@ per-application level like this:
 date_default_timezone_set('UTC');
 ```
 
-In UTC, Jesse's comment was at 12:30PM (12:30) & Alex replied at 12:35PM (12:35)
+In UTC, Jesse's comment was at 12:30PM (12:30) & Alex replied at 12:35PM (12:35).
 
 <!-- ads -->
 
@@ -84,17 +83,18 @@ echo $personalized; // outputs 2015-01-23 23:30:00
 
 Don't use this user-specific time anywhere, though! Each and every operation
 you do against the time (e.g. calculate how long ago it was) should be done on
-your standard time. Mistakes like this are easy to make:
+your standard time. Mistakes like this are easy to make. Let's say I want the
+website to show how long ago this comment was made, half an hour later:
 
 ```php
-// I want to compare the time of Jesse's reply against half an hour later
+// I want to compare the time of Jesse's comment against half an hour later
 // However, I seem to have forgotten that it was already personalized and is no
 // longer in UTC
 $date = new DateTime($personalized);
 $now = new DateTime('2015-01-23 13:00:00');
 
-// Instead of the expected 30 minutes, the difference would be shown as 10 hours
-// & 30 minutes (because of the 10 hour timezone difference)
+// Instead of the expected 30 minutes ago, the difference would erroneously show
+// 10 hours & 30 minutes (because of the 11 hour timezone difference with UTC)
 echo $now->diff($date)->format('%H:%i:%s');
 ```
 

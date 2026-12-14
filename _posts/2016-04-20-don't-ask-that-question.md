@@ -19,7 +19,7 @@ When I get stuck, I'll first turn to [Google](https://www.google.com) or
 [StackOverflow](https://stackoverflow.com) to seek some guidance. Or try to find
 something similar in the project and see how it's done there. Asking "how" is
 often just laziness. Whatever the problem, someone somewhere has likely also
-encountered it before and you can base your solution on their work most of the
+encountered it before, and you can base your solution on their work most of the
 time. You don't need anyone else to find that for you.
 
 The solution may not work for your use case, so now it's up to you to figure out
@@ -40,7 +40,7 @@ minutes.
 
 # Rubber ducking
 
-But you may get stuck on that nasty problem for awhile and still get nowhere.
+But you may get stuck on that nasty problem for a while and still get nowhere.
 You don't want to disturb your coworkers, but staring at the problem and coming
 up blank after exhausting every possibility is no good use of your time either.
 

@@ -53,7 +53,7 @@ Wait a minute, that actually fixes #1 as well!
 
 That's [the PHP clusterer](https://github.com/matthiasmullie/geo) I recently
 pushed. You can give it a viewport & throw a big batch of coordinates at it, and
-it wil cluster coordinates whenever enough of them are in the same sector of a
+it will cluster coordinates whenever enough of them are in the same sector of a
 map.
 
 For scaling reasons, it will not keep any coordinate in memory. As all of them
@@ -105,7 +105,7 @@ markers and clusters for, e.g.:
 (southwest: lat 50.500000, lng 3.000000)`
 
 That would get me too much coordinates & clusters for my viewport, but still a
-known maximum, which I could easily cache. If I then panned to a neighbouring
+known maximum, which I could easily cache. If I then panned to a neighboring
 city, I might just be able to reuse my existing coordinates. Say we move to
 Waregem, BE: it's still in the rounded bounds I requested (& cached):
 
@@ -131,9 +131,9 @@ want to cache!
 
 The more you zoom out, the less "sectors" there will be to cache. In the minimum
 zoom level, there will only be the entire world. No matter how you pan the map,
-you'll always see the entire world. So for the maximum zoom level, we only need
-to cache 1 requests (coincidentally the most expensive of them all: the one that
-clusters all coordinates)
+you'll always see the entire world. So for the minimum zoom level (showing the
+entire map), we only need to cache 1 request (coincidentally the most expensive
+of them all: the one that clusters all coordinates)
 
 As we zoom in, the amount of rounded-down bounds keeps growing, but the
 importance of caching the result keeps shrinking, as there'll be fewer and fewer

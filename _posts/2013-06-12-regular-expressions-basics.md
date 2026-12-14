@@ -175,7 +175,7 @@ Imagine we're presented some data in which we're looking for prices, basically a
     </tr>
     <tr>
         <td>\$</td>
-        <td>The match should start with the dollar sign. In order to not have it interpreted as dollar character (instead of the dollar meta-character), we need to escape it with a backslash.</td>
+        <td>The match should start with the dollar sign. In order to have it interpreted as dollar character (instead of the dollar meta-character), we need to escape it with a backslash.</td>
     </tr>
     <tr>
         <td> </td>
@@ -239,17 +239,12 @@ A full list of the available pattern modifiers in PHP:
     <tr>
         <td>s</td>
         <td>PCRE_DOTALL</td>
-        <td>Makes the dot also match newlines. If you're pattern matches something where the content to be matched by the dot is on multiple lines, you'll need the dot to also include newlines.</td>
+        <td>Makes the dot also match newlines. If your pattern matches something where the content to be matched by the dot is on multiple lines, you'll need the dot to also include newlines.</td>
     </tr>
     <tr>
         <td>x</td>
         <td>PCRE_EXTENDED</td>
         <td>Ignores unescaped whitespace in the regular expression. Particularly useful when inline-commenting the regex.</td>
-    </tr>
-    <tr>
-        <td>e</td>
-        <td>PREG_REPLACE_EVAL</td>
-        <td>Usage discouraged! This is a PHP addition, of use with the preg_replace function only. If this modifier is set, the replacement string will be eval'ed.</td>
     </tr>
     <tr>
         <td>A</td>
@@ -259,7 +254,7 @@ A full list of the available pattern modifiers in PHP:
     <tr>
         <td>D</td>
         <td>PCRE_DOLLAR_ENDONLY</td>
-        <td>Where PCRE_MULTILINE makes ^ evaluate to all line starts after a newline (by default, it only evaluates to the beginning of the complete string), this modifier does the exact opposite for $. $ by default matches the end of the complete subject string as well as the end of a line before every newline. The D-modifier reverses this, making $ only match the end of the complete subject.</td>
+        <td>By default, $ matches the end of the string, but it also matches immediately before (and not inclusive of) a newline at the end of a string. The D-modifier cancels out this last case, making $ only match the true end of the string.</td>
     </tr>
     <tr>
         <td>S</td>
@@ -290,7 +285,7 @@ A full list of the available pattern modifiers in PHP:
 
 There's a few very useful modifiers (i, m, s, x, U, J, u), some of questionable value (e, A, D) and some utter useless modifier (S, X) – and you can apply all of them simultaneously: `/xyz/ims` will apply the i-, m- and s-modifier to the preceding regular expression.
 
-The implementation of these pattern modifiers in other programming languages may vary. Javascript, for example, only supports i, m (both same implementation as PHP) and g:
+The implementation of these pattern modifiers in other programming languages may vary. JavaScript, for example, only supports `i`, `m` (both same implementation as PHP) and `g`:
 
 <table>
     <tr>
@@ -301,9 +296,11 @@ The implementation of these pattern modifiers in other programming languages may
     <tr>
         <td>g</td>
         <td></td>
-        <td>We could consider a regular Javascript-regex equivalent to PHP's preg_match() function: the regular expression will only match the first occurrence in the subject string. Applying the g-modifier would make it equivalent to PHP's preg_match_all() function, making the regular expression find all applicable matches in the subject string.</td>
+        <td>We could consider a regular JavaScript-regex equivalent to PHP's preg_match() function: the regular expression will only match the first occurrence in the subject string. Applying the g-modifier would make it equivalent to PHP's preg_match_all() function, making the regular expression find all applicable matches in the subject string.</td>
     </tr>
 </table>
+
+**Note**: JavaScript has continued to develop over the years, and so has its regular expression support: it has [gained a few new flags](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions#advanced_searching_with_flags) since this article was published.
 
 ## Example
 
@@ -321,7 +318,7 @@ echo preg_replace('/<p>.*?<\/p>/', '', $html);
 
 This regex matches `<p>` first, followed by *any character*, followed by `</p>`, after which it replaces the entire match with an empty string.
 
-Contrary to what you may think though, only the first paragraph will be replaced, this because PCRE evaluates strings on a line-basis: it'll try to match 1 line to the regular expression, and if a result could not be found, it'll try to match the next line. The very first line will match both an opening `<p>` tag, "a bunch of characters" and a closing `</p>` tag. The second line however, does not match that, neither does the 3rd line, the 4th, the 5th nor the 6th. However, using the `PCRE_DOTALL` modifier, the dot will also match a newline and will span over lines 2 to 6.
+Contrary to what you may think though, only the first paragraph will be replaced, because PCRE excludes newlines when evaluating `.`. The very first line will match both an opening `<p>` tag, "a bunch of characters" and a closing `</p>` tag. The second line however, does not match that (the newline does not match `.` so the match falls apart there), and there will be no other match afterwards either. However, using the `PCRE_DOTALL` modifier, the dot will also match a newline and will span over lines 2 to 6.
 The regular expression, when applied the `PCRE_DOTALL` modifier, looks like this: `preg_replace('/<p>.*?<\/p>/s', '', $html);`
 
 Suppose we also want to be able to match the uppercase HTML paragraph tag `<P>`, we could also apply the `PCRE_CASELESS` modifier, which would cause the compiler to ignore the case mismatch between our regex "p" and the string P. This would turn our regular expression into: `preg_replace('/<p>.*?<\/p>/si', '', $html);`
@@ -341,7 +338,7 @@ A combination of a range and single characters is perfectly valid as well, as yo
 
 A character class can also be negated, forming a "match everything except for these characters"-instruction. A negative character class is built by preceding the character with a caret (`^`), like this: `[^0-9]`, which would match everything but a numerical character.
 
-1 more popular type of character class is the POSIX-notation. This is basically a range, defined by a more descriptive term, like `[:alpha:]` (equivalent to `[a-zA-Z]`), `[:lower:]` (equivalent to `[a-z]`) or `[:xdigit:]` (hexadecimal digits, equivalent to `[0-9A-F]`). Personally, I'm no big fan of this notation as I find it more confusing than just spelling out the range, but whatever floats your boat, I guess. Be sure to take a look at [the full list of POSIX-notation character classes](https://www.php.net/manual/en/regexp.reference.character-classes.php) if you're into it!
+1 more popular type of character class is the POSIX-notation. This is basically a range, defined by a more descriptive term, like `[[:alpha:]]` (equivalent to `[a-zA-Z]`), `[[:lower:]]` (equivalent to `[a-z]`) or `[[:xdigit:]]` (hexadecimal digits, equivalent to `[0-9a-fA-F]`). Personally, I'm no big fan of this notation as I find it more confusing than just spelling out the range, but whatever floats your boat, I guess. Be sure to take a look at [the full list of POSIX-notation character classes](https://www.php.net/manual/en/regexp.reference.character-classes.php) if you're into it!
 
 <!-- ads -->
 
@@ -364,7 +361,7 @@ If we're looking to invert greediness for the entire regex – as opposed to onl
 
 A regular expression often consists out of multiple patterns, each matching a specific part. If we look at a regular expression to match email addresses: `/[a-z0-9]+@[a-z0-9\.]+\.[a-z0-9]{2,3}/i`, we find 2 main patterns: the username (in front of the @) and the domain (after the @). Imagine we're looking to extract all domains of all email addresses in a certain subject string. We can encapsulate this pattern with parentheses, like: `/[a-z0-9]+@([a-z0-9\.]+\.[a-z0-9]{2,3})/i`. The behavior of the regex will remain unchanged but, along with the match of the complete regex, the match for this particular encapsulated subpattern will now also be captured.
 
-*Don't ever use this regular expression to match email addresses: it is too simplistic (for exemplary purposes, of course – It's not like I'm lazy) to completely match the specs detailed in the [different](https://tools.ietf.org/html/rfc5321) [RFCs](https://tools.ietf.org/html/rfc5322).*
+*Don't ever use this regular expression to match email addresses: it is too simplistic (for exemplary purposes, of course – it's not like I'm lazy) to completely match the specs detailed in the [different](https://tools.ietf.org/html/rfc5321) [RFCs](https://tools.ietf.org/html/rfc5322).*
 
 Important in such an isolated pattern is that it also enables alternation. Such alternative branches can be considered roughly equivalent to a character class: `/fac[et]/` (character class) matches exactly the same as `/fac(e|t)/` (subpattern with alternative branches). However, where a character class only represents 1 character, a subpattern with alternative branches can represent an alternation of certain exact sequences of characters. An example of this would be: `/(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day/`, which matches exactly all days and nothing else.
 
@@ -390,12 +387,12 @@ The result of the above code will look like this, where index 0 contains full re
 array
   0 =>
     array
-      0 => string 'href="https://www.mullie.eu"' (length=27)
-      1 => string 'href="https://www.php.net"' (length=25)
+      0 => string 'href="https://www.mullie.eu"' (length=28)
+      1 => string 'href="https://www.php.net"' (length=26)
   1 =>
     array
-      0 => string 'https://www.mullie.eu' (length=20)
-      1 => string 'https://www.php.net' (length=18)
+      0 => string 'https://www.mullie.eu' (length=21)
+      1 => string 'https://www.php.net' (length=19)
 ```
 
 # Escape sequences
@@ -456,7 +453,7 @@ There's quite a few more obscure escape sequences, so you might want to take a l
 
 # PHP & PCRE escape madness
 
-In PHP, your regular expressions are formed within strings. PHP allows for "special" manipulations to strings, also using backslashes, like: `"He said \"hello\""`, `"new\nline"` or `"\$var is a variable"`. To ensure that a backslash in our regular expression can not be interpreted by PHP as something else, we should escape it by adding another backslash in front of it, like: `preg_match('/\\s/', $var)` to achieve a regular expression of `/\s/`.
+In PHP, your regular expressions are formed within strings. PHP allows for "special" manipulations to strings, also using backslashes, like: `"He said \"hello\""`, `"new\nline"` or `"\$var is a variable"`. To ensure that a backslash in our regular expression cannot be interpreted by PHP as something else, we should escape it by adding another backslash in front of it, like: `preg_match('/\\s/', $var)` to achieve a regular expression of `/\s/`.
 
 In most cases, forgetting to string-escape a PCRE-backslash will not cause any problem: if the character following the backslash is of no special meaning to PHP, it will just interpret the 1 backslash as part of the string. I would suggest to always try to get your escaping right though.
 
@@ -489,4 +486,4 @@ Since this double-escape madness is quite confusing, here's some examples:
     </tr>
 </table>
 
-Since single quote strings only have a single quote itself to be escaped (and thus have a much lower risk of having a backslash be interpreted wrongfully than double-quoted strings), you might want to make it a habbit to only use single-quoted strings when building your regular expressions!
+Since single quote strings only have a single quote itself to be escaped (and thus have a much lower risk of having a backslash be interpreted wrongfully than double-quoted strings), you might want to make it a habit to only use single-quoted strings when building your regular expressions!

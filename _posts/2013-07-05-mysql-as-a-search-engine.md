@@ -2,11 +2,11 @@
 layout: post
 title: How to build a MySQL-powered search engine
 image: search.png
-description: In content-heavy websites, it becomes increasingly important to provide capable search possibilities to help your users find exactly what they're looking for. The most obvious solution is searching your MySQL database directly, but implementing a generic MySQL search is not at all trivial. Here's how to avoid those pitfalls and build a robust MySQL-powered search engine for you website.
+description: In content-heavy websites, it becomes increasingly important to provide capable search possibilities to help your users find exactly what they're looking for. The most obvious solution is searching your MySQL database directly, but implementing a generic MySQL search is not at all trivial. Here's how to avoid those pitfalls and build a robust MySQL-powered search engine for your website.
 tags: [ scaling, MySQL, PHP ]
 ---
 
-In content-heavy websites, it becomes increasingly important to provide capable search possibilities to help your users find exactly what they're looking for. The most obvious solution is searching your MySQL database directly, but implementing a generic MySQL search is not at all trivial. Here's how to avoid those pitfalls and build a robust MySQL-powered search engine for you website.
+In content-heavy websites, it becomes increasingly important to provide capable search possibilities to help your users find exactly what they're looking for. The most obvious solution is searching your MySQL database directly, but implementing a generic MySQL search is not at all trivial. Here's how to avoid those pitfalls and build a robust MySQL-powered search engine for your website.
 
 This article will solely focus on the most common text-based search (as opposed to e.g. geography- or time-based)
 
@@ -14,7 +14,7 @@ This article will solely focus on the most common text-based search (as opposed 
 
 # MySQL is not a search engine
 
-MySQL is a relational database, not a search engine. While it does provide some tools to search inside the data it holds, you're better of integrating a real search engine if you're looking for a full-fledged solution. Some of the most popular (open source) search engines are:
+MySQL is a relational database, not a search engine. While it does provide some tools to search inside the data it holds, you're better off integrating a real search engine if you're looking for a full-fledged solution. Some of the most popular (open source) search engines are:
 
 * [Lucene](https://lucene.apache.org/core)
 * [Sphinx](https://sphinxsearch.com/)
@@ -31,7 +31,7 @@ While the above options are far superior, it could definitely make sense to buil
 So how does one search for text in MySQL?
 
 Simple solutions could be to use `column LIKE '%word%'` or `column REGEXP '.*word.*'`, but these provide limited capabilities.
-Apart from not providing too much options, they don't accurately utilise indexes and as a result will get you in trouble once your dataset grows.
+Apart from not providing too much options, they don't accurately utilize indexes and as a result will get you in trouble once your dataset grows.
 
 What you'll want to do is add a `FULLTEXT` index to the column you'll want to search, and build your query using `MATCH(column) AGAINST(word)`.
 In its most simple form, this could look like:
@@ -55,7 +55,7 @@ ORDER BY MATCH(column) AGAINST('word') DESC;
 [MySQL Docs](https://dev.mysql.com/doc/refman/5.7/en/fulltext-boolean.html)
 
 By default, `MATCH` will search `IN NATURAL LANGUAGE MODE`, where each word in your `AGAINST` clause will evenly be checked against the column.
-More advanced searched can be obtained via `IN BOOLEAN MODE`, which enables possibilities like excluding a certain word, or not weighing all words equally.
+More advanced searches can be obtained via `IN BOOLEAN MODE`, which enables possibilities like excluding a certain word, or not weighing all words equally.
 
 A full list of the available operators:
 
@@ -102,7 +102,7 @@ A full list of the available operators:
     </tr>
 </table>
 
-Note that *(nothing)* indicates words are optional. This does not mean that, if nothing at all is matched, a result will be included. A column will still have to match at least 1 valid search term. Likewise, only within a set of matches, are - matches excluded: a clause with only a negated word does not make sense and will never return results, it should only be used in conjunction with (an)other (words) that are supposed to be match, then making sure matches excluding a certain word are stripped.
+Note that *(nothing)* indicates words are optional. This does not mean that, if nothing at all is matched, a result will be included. A column will still have to match at least 1 valid search term. Likewise, only within a set of matches that satisfy the rest of the criteria, are `-` matches excluded: a clause with only a negated word does not make sense and will never return results, it should only be used in conjunction with (an)other word(s) that are supposed to be match, then making sure matches excluding a certain word are stripped.
 
 ## Examples
 
@@ -134,8 +134,8 @@ MATCH(column) AGAINST('>lorem <ips*' IN BOOLEAN MODE)
 
 You should be aware that some words are simply ignored by MySQL's full-text search and trying to match them will, even though they exist in your rows, not yield any results.
 
-For starters, there's the `ft_min_word_len` and `ft_max_word_len` configuration directives, which indicate the minimum and maximum length a word may have to be indexed.
-By default, `ft_min_word_len` is 4, so words with less than 4 characters, can not be searched for, unless you change this configuration directive (and rebuild the index after you did so.) Note that this is a server-wide setting that will affect all databases and can not be configured on a per-database level.
+For starters, there's the `ft_min_word_len` & `ft_max_word_len` (for MyISAM databases), or `innodb_ft_min_token_size` & `innodb_ft_max_token_size` (for InnoDB) configuration directives, which indicate the minimum and maximum length a word may have to be indexed.
+By default, `ft_min_word_len` is 4 (`innodb_ft_min_token_size` defaults to 3), so words with less than 4 characters cannot be searched for, unless you change this configuration directive (and rebuild the index after you did so.) Note that this is a server-wide setting that will affect all databases and cannot be configured on a per-database level.
 
 *You can circumvent this by padding all words in the search index with (`ft_min_word_len` - 1) characters, then also padding the search terms with those same characters. I don't encourage this work-around: if lower-character words are of importance, you should lower `ft_min_word_len`! But you may not have that option on shared hosting...*
 
@@ -153,7 +153,7 @@ FROM blog
 WHERE
     publish_date > '2013-06-19 00:00:00' AND
     MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE)
-ORDER BY MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE)
+ORDER BY MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE) DESC
 LIMIT 0, 10;
 ```
 
@@ -161,8 +161,8 @@ LIMIT 0, 10;
 SELECT id, title, text
 FROM pages
 WHERE MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE)
-ORDER BY MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE)
-LIMIT 10, 0;
+ORDER BY MATCH(title, text) AGAINST('lorem' IN BOOLEAN MODE) DESC
+LIMIT 0, 10;
 ```
 
 **Bad idea**! The queries are A-OK, but you're leaving it up to PHP (or your language of choice) to compile the data. Finding the first 10 result, over multiple tables, is not too hard: you just make every query return the first 10 results, puzzle the very top 10 together and discard the rest.
@@ -177,9 +177,9 @@ Face it: you'll have to group the data into 1 search index.
 
 ## Search index
 
-To make sure MySQL can effectively use the full-text index to its fullest extend, you'll want to have all searchable text grouped together, in 1 table. You can do this by simply duplicating your textual data into a designated search index table, and, while you're at it, strip it from all irrelevant noise (like HTML tags) that may affect the search: we only want bare text.
+To make sure MySQL can effectively use the full-text index to its fullest extent, you'll want to have all searchable text grouped together, in 1 table. You can do this by simply duplicating your textual data into a designated search index table, and, while you're at it, strip it from all irrelevant noise (like HTML tags) that may affect the search: we only want bare text.
 
-Make sure to also keep a reference to the original source of that data. If some day, you update your blog post, you should also changed the duplicate in the search index table.
+Make sure to also keep a reference to the original source of that data. If some day, you update your blog post, you should also change the duplicate in the search index table.
 
 A simplified example table could look like this, where text has a `FULLTEXT` index:
 
@@ -239,9 +239,9 @@ LIMIT 0, 10;
 
 ## Callback
 
-You may not have noticed, but the original example for finding blog posts also included a `publish_date > '2013-06-19 00:00:00'` condition, which we can not satisfy via our `search_index` table. Other tables may have even other conditions. Luckily, we already save a reference to the component and the id the real entry has there. This provides us with a unique opportunity to go verify the data.
+You may not have noticed, but the original example for finding blog posts also included a `publish_date > '2013-06-19 00:00:00'` condition, which we cannot satisfy via our `search_index` table. Other tables may have even other conditions. Luckily, we already save a reference to the component and the id the real entry has there. This provides us with a unique opportunity to go verify the data.
 
-Let's say we've just execute our query to `search_index` and it returned 7 blog entries and 3 pages. We can group those together
+Let's say we've just executed our query to `search_index` and it returned 7 blog entries and 3 pages. We can group those together
 
 ```php
 $results = /* Search results returned by querying search_index */;
@@ -251,7 +251,7 @@ foreach($results as $result) {
     $componentId = $result['component_id'];
 
     // build a per-component array of component ids
-    $components[$component][] = $components[$componentId];
+    $components[$component][] = $componentId;
 }
 /*
 $components may now look like:
@@ -294,7 +294,7 @@ foreach($components as $component => $ids) {
 ```
 
 We now end up with exactly the same result we originally had. We did so in a scalable way, with only 3 highly performant queries, which all used an index.
-To fetch 10 entries, the worst possible case is that we end up with 11 different queries: 1 to `search_index`, which utilises the `FULLTEXT` index, and potentially 10 queries to 10 different tables to verify the results, where the query utilised the indexed primary key column.
+To fetch 10 entries, the worst possible case is that we end up with 11 different queries: 1 to `search_index`, which utilizes the `FULLTEXT` index, and potentially 10 queries to 10 different tables to verify the results, where the query utilized the indexed primary key column.
 
 We're almost there, but have not yet completely covered all edge cases. What actually happens when the callbacks have dropped some results, leaving us with only 7 results?
 
@@ -306,7 +306,7 @@ FROM search_index
 WHERE MATCH(text) AGAINST('lorem' IN BOOLEAN MODE)
 GROUP BY component, component_id
 ORDER BY score DESC
-LIMIT 10, 3;
+LIMIT 10, 1;
 ```
 
 Then go verify those results again and repeat until the full 10 results have been matched.
@@ -315,6 +315,6 @@ Then go verify those results again and repeat until the full 10 results have bee
 
 If a lot of your search results are dropped (e.g. there are a lot of entries that can only be displayed after a certain time) and you're really short on resources, you could add an invalidation to your search index. After finding out results have been dropped in their respective callback functions, you can identify which they were and mark them in your `search_index` as invalid, so your `search_index` query can exclude them immediately.
 
-**Caution**: this is an imperfect solution though. E.g. if an entry was dropped because of a time-constraint, it could be possible that 5 seconds later, if should no longer be dropped. If you do decide to include such invalidation, make sure your “marked as invalid”-entries are regularly re-verified!
+**Caution**: this is an imperfect solution though. E.g. if an entry was dropped because of a time-constraint, it could be possible that 5 seconds later, it should no longer be dropped. If you do decide to include such invalidation, make sure your “marked as invalid”-entries are regularly re-verified!
 
-Generally, you won't need to this though: since we've engineered our search to scale and perform well, going back for a second round to fetch new entries after some have been dropped, should not be a problem. And if your setup is so complex you'd actually need it, you're probably better off implementing a real search engine anyhow.
+Generally, you won't need to do this though: since we've engineered our search to scale and perform well, going back for a second round to fetch new entries after some have been dropped, should not be a problem. And if your setup is so complex you'd actually need it, you're probably better off implementing a real search engine anyhow.

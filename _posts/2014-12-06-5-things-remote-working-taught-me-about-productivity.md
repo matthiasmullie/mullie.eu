@@ -75,11 +75,11 @@ I used to get up early to go to work. Since I started working remotely & find
 myself in another timezone, that changed. The daily standup call is in my
 evenings so that's where my schedule started drifting to.
 
-I somewhat resemble a zombie in the morning: afternoon & evenings is when I get
+I somewhat resemble a zombie in the morning: afternoon & evenings are when I get
 my work done. I still work the same amount of time, but I can now wake up full
 of energy, ready to tackle today's big challenges.
 
-And sometimes, I have one of those days where I'm really on a roll and don't
+And sometimes, I have one of those days that I'm really on a roll and don't
 stop before finally wrapping things up at night.
 
 Moreover, that flexibility works both ways: I'm also able to run personal

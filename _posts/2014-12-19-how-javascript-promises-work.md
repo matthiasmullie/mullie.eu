@@ -2,7 +2,7 @@
 layout: post
 title: How JavaScript promises work
 image: promises.png
-description: The world of JavaScript has had promises since long, in the form of libraries like Q, BlueBird and many others, like jQuery's deferred. And it's been native in JavaScript for awhile now.
+description: The world of JavaScript has had promises since long, in the form of libraries like Q, BlueBird and many others, like jQuery's deferred. And it's been native in JavaScript for a while now.
 tags: [ JavaScript, promises ]
 ---
 
@@ -10,7 +10,7 @@ The world of JavaScript has had promises since long, in the form of libraries
 like [Q](https://github.com/kriskowal/q), [BlueBird](https://github.com/petkaantonov/bluebird)
 and many others, like [jQuery's deferred](https://api.jquery.com/category/deferred-object/).
 And it's been [native in JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
-for awhile now.
+for a while now.
 
 I love them!
 
@@ -181,7 +181,7 @@ promise2 = new Promise(function(resolve, reject) {
 Promise.all([promise1, promise2])
 	.then(function(value) {
 		// value is an array that contains the resolved values of both promises,
-		// in the other the promises were added to Promise.all
+		// in the order that they were added to Promise.all
 		var value1 = value[0], value2 = value[1];
 		console.log('Success', value1, value2);
 	})
@@ -204,6 +204,6 @@ However, the reject handler will be executed should one of the promises fail
 promises resolve successfully.
 
 Similar to `Promise.all`, there's a `Promise.race` method that combines multiple
-promises. This one, however, execute the resolve or reject handlers as soon as
+promises. This one, however, executes the resolve or reject handlers as soon as
 1 of the promises resolves or rejects (with only that one's argument passed to
 the handler.)

@@ -16,7 +16,7 @@ Longitude is the X-axis equivalent, running around the globe from east to west: 
 
 **Update**: I've created a small repository with all of the below code in a couple of neat little classes. If you're looking to calculate distance between multiple coordinates, or calculate a bounding box to find nearby coordinates in your database, it may make sense to [check it out](https://github.com/matthiasmullie/geo).
 
-# Coordinates and kilometres/miles
+# Coordinates and kilometers/miles
 
 You've always been told that Greenland is not as large as it is depicted on your average 2D map. It's about the size of Congo, but in a [2D projection](https://en.wikipedia.org/wiki/Mercator_projection), the earth's edges appear larger than they actually are.
 
@@ -24,7 +24,7 @@ Because the earth is (almost) spherical instead of 2-dimensional, the distance b
 
 To calculate bird's-eye distance between 2 coordinates, geometry finally comes in handy!
 
-The earth's radius is approximately 6371 kilometres or 3959 miles. Said radius multiplied by the [great-circle distance](https://en.wikipedia.org/wiki/Great-circle_distance) calculated between the 2 coordinates mapped on a sphere, should yield the distance between both points.
+The earth's radius is approximately 6371 kilometers or 3959 miles. Said radius multiplied by the [great-circle distance](https://en.wikipedia.org/wiki/Great-circle_distance) calculated between the 2 coordinates mapped on a sphere, should yield the distance between both points.
 
 ```php
 function distance($lat1, $lng1, $lat2, $lng2) {
@@ -54,7 +54,7 @@ If instead of bird's-eye distance, you're looking to calculate road travel dista
 
 While there are far superior solutions (like [ElasticSearch](https://www.elastic.co/)) to perform geographic searches, you might find your data stuck in a relational database, like [MySQL](https://www.mysql.com). MySQL also has a [SPATIAL extension](http://dev.mysql.com/doc/refman/5.7/en/spatial-extensions.html) to facilitate geography-based operations (though I haven't actually used it much, I actually find it easier dealing with the raw data myself.)
 
-A common location- & distance-based search is a "find everything within a radius of X kilometres". There are multiple ways to do this. You could, for example, create a WHERE condition that mimics the aforementioned great-circle distance based formula to calculate the difference between every coordinate in your database, and the given point, to leave out all entries where the distance is greater than what you'd like. Once your database grows really large, you don't actually want to calculate the distance for every location in your database, though: it'll take some time to calculate all these differences & there is no way an index can be used.
+A common location- & distance-based search is a "find everything within a radius of X kilometers". There are multiple ways to do this. You could, for example, create a WHERE condition that mimics the aforementioned great-circle distance based formula to calculate the difference between every coordinate in your database, and the given point, to leave out all entries where the distance is greater than what you'd like. Once your database grows really large, you don't actually want to calculate the distance for every location in your database, though: it'll take some time to calculate all these differences & there is no way an index can be used.
 
 Instead, we'll want to find a rough subset of results within certain fixed boundaries. These boundaries are the maximum and minimum latitude & longitude values of your coordinate plus/minus the distance. We can calculate them like:
 
@@ -80,7 +80,7 @@ Now that we have these outer bounds, we can fetch results in our database like t
 SELECT *
 FROM coordinates
 WHERE
-    lat BETWEEN :minlat AND :maxlat
+    lat BETWEEN :minlat AND :maxlat AND
     lng BETWEEN :minlng AND :maxlng
 ```
 

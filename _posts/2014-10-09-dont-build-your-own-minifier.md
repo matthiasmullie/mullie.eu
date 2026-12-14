@@ -63,7 +63,7 @@ One of the CSS minifier's features is that it will include all the content of `@
 **/css/subdir/child.css**
 
 ```css
-body: {
+body {
     background: url('../../images/my-fancy-background.gif');
 }
 ```
@@ -85,11 +85,11 @@ Anyway, that problem has been tackled. The rest of the CSS minifier is relativel
 
 ## JS
 
-JavaScript was a whole other story. Let's start by saying that I'm still currently not 100% satisfied with that minifier. JavaScript is a complex language and, in order to properly optimize JavaScript code, you would have to be able to properly interpret it. Then you can properly get rid of redundant code. Unfortunately, I didn't build a JavaScript interpreter (now thát would've been a side project!)
+JavaScript was a whole other story. Let's start by saying that I'm still currently not 100% satisfied with that minifier. JavaScript is a complex language and, in order to properly optimize JavaScript code, you would have to be able to properly interpret it. Then you can properly get rid of redundant code. Unfortunately, I didn't build a JavaScript interpreter (now *that* would've been a side project!)
 
 I would actually prefer to move away from the current regex-based implementation (mostly because it's intensive/slow), but I don't think I'll be working on that any time soon. Minify speed will only be slow on really huge files and, even then, you only minify once (after that, every new user should get the already minified version.)
 
-Now on the the nasty parts.
+Now on to the nasty parts.
 
 ### Strings, comments & regular expressions
 

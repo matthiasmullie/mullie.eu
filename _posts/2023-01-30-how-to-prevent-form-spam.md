@@ -2,7 +2,7 @@
 layout: post
 title: How to prevent form spam
 image: spam.png
-description: Preventing common spam really isn't all that hard, so I figured I'd write down a couple of techniques that should be useful for any contact form, comments section or really any form that accepts user input. While there's no silver bullet against spam bots, it's easy enough to make it inconvenient enough for spammers to bother.
+description: Preventing common spam really isn't all that hard, so I figured I'd write down a couple of techniques that should be useful for any contact form, comments section or really any form that accepts user input. While there's no silver bullet against spambots, it's easy enough to make it too inconvenient for spammers to bother.
 tags: [ spam, forms, JavaScript ]
 ---
 
@@ -13,7 +13,7 @@ I was asked how spam should be handled.
 Preventing common spam really isn't all that hard, so I figured I'd write down a couple of techniques
 that should be useful for any contact form, comments section or really any form that accepts user input.
 
-While there's no silver bullet against spam bots, it's easy enough to make it inconvenient enough
+While there's no silver bullet against spambots, it's easy enough to make it too inconvenient
 for spammers to bother.
 
 <!-- more -->
@@ -58,7 +58,7 @@ So, we could add a simple field that we expect to remain empty and visually hide
 see it (and leave it blank), but most bots will be more naive and fill it out.
 After all, they're usually crude enough tools to not be able to process the rest of your code in
 order to be able to figure out that this field is not visible: that kind of complex processing is
-simply not worth it for generic spam bots - it takes additional effort to implement, and additional
+simply not worth it for generic spambots - it takes additional effort to implement, and additional
 computing power to run.
 
 Now how do we implement this?
@@ -316,7 +316,7 @@ document.querySelector('form').addEventListener('submit', function (event) {
 
     if (timer !== null) {
         // the timer has not yet run out, this was submitted so rapidly that it's likely a bot
-        alert(`This form was submitted so rapidly that it made you look like a bot! Please try again after {timeout} seconds.`);
+        alert(`This form was submitted so rapidly that it made you look like a bot! Please try again after ${timeout} seconds.`);
         return;
     }
 
