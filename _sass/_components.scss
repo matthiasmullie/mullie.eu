@@ -393,7 +393,8 @@ a.card:hover,
 	place-items: center;
 	width: 60px;
 	height: 60px;
-	border: 2px solid var(--border);
+	padding: 1px;
+	border: 1px solid var(--border);
 	border-radius: 16px;
 	background: var(--image-backdrop);
 	box-shadow: var(--shadow-sm);
