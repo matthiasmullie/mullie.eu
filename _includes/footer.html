@@ -27,8 +27,11 @@
 		</div>
 
 		<div class="site-footer-bottom">
-			<span>© 2013–{{ site.time | date: '%Y' }} {{ site.author.name }}</span>
-			<span>Built with Jekyll · <a href="{{ site.github.repo }}">Source on GitHub</a></span>
+			<span>© 2013–{{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="{{ site.github.repo }}">Source on GitHub</a></span>
+			<button class="theme-toggle" type="button" data-theme-toggle>
+				<span class="theme-toggle-dark">{% include icon.html name='moon' icon_size=14 %} Dark mode</span>
+				<span class="theme-toggle-light">{% include icon.html name='sun' icon_size=14 %} Light mode</span>
+			</button>
 		</div>
 	</div>
 </footer>
