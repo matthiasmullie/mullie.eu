@@ -121,7 +121,7 @@ body_class: page-post
 				<nav class="post-pager" aria-label="More posts">
 					{% if page.previous %}
 						<a class="post-pager-link card" href="{{ site.baseurl }}{{ page.previous.url }}" rel="prev">
-							{% if page.previous.image %}<img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.previous.image }}" alt="" loading="lazy" width="750" height="250">{% endif %}
+							{% if page.previous.image %}<span class="post-pager-media"><img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.previous.image }}" alt="" loading="lazy" width="750" height="250"></span>{% endif %}
 							<span class="post-pager-text">
 								<span class="eyebrow">{% include icon.html name='arrow-left' icon_size=14 %} Previous</span>
 								<span class="post-pager-title">{{ page.previous.title }}</span>
@@ -130,7 +130,7 @@ body_class: page-post
 					{% else %}<span></span>{% endif %}
 					{% if page.next %}
 						<a class="post-pager-link post-pager-link--next card" href="{{ site.baseurl }}{{ page.next.url }}" rel="next">
-							{% if page.next.image %}<img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.next.image }}" alt="" loading="lazy" width="750" height="250">{% endif %}
+							{% if page.next.image %}<span class="post-pager-media"><img class="post-pager-thumb" src="{{ site.baseurl }}/public/posts/{{ page.next.image }}" alt="" loading="lazy" width="750" height="250"></span>{% endif %}
 							<span class="post-pager-text">
 								<span class="eyebrow">Next {% include icon.html name='arrow-right' icon_size=14 %}</span>
 								<span class="post-pager-title">{{ page.next.title }}</span>

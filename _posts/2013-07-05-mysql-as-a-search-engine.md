@@ -1,7 +1,7 @@
 ---
 layout: post
 title: How to build a MySQL-powered search engine
-image: search.png
+image: search.jpg
 description: In content-heavy websites, it becomes increasingly important to provide capable search possibilities to help your users find exactly what they're looking for. The most obvious solution is searching your MySQL database directly, but implementing a generic MySQL search is not at all trivial. Here's how to avoid those pitfalls and build a robust MySQL-powered search engine for your website.
 tags: [ scaling, MySQL, PHP ]
 ---

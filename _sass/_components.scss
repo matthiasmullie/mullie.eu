@@ -497,6 +497,7 @@ a.card:hover,
 }
 
 .post-card-media {
+	@include image-depth;
 	display: block;
 	overflow: hidden;
 	background: var(--image-backdrop);

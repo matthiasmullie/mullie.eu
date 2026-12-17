@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Introduction to regular expressions
-image: regex.png
+image: regex.jpg
 description: Regular expressions are under-valued and most developers tend to only know the basics. Having a thorough understanding of how regular expressions work, will be incredibly helpful when you need to parse structured data.
 tags: [ regex, PHP ]
 ---

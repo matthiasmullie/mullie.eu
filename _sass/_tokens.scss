@@ -6,6 +6,22 @@ $hex-outline: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 
 $file-icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E";
 
+// Overlays a vignette, a slight warm tone and a soft inner edge on a post image.
+// Multiply keeps dark ink as is and only shades the light areas.
+@mixin image-depth {
+	position: relative;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--image-depth);
+		box-shadow: var(--image-depth-edge);
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+}
+
 $hex-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 
 $bp-sm: 640px;
@@ -31,6 +47,11 @@ $bp-lg: 1200px;
 	--glow-opacity: 0.55;
 	--image-backdrop: #ffffff;
 	--image-filter: none;
+	--image-depth:
+		radial-gradient(70% 120% at 0% 0%, rgba(252, 126, 63, 0.06), transparent 70%),
+		radial-gradient(130% 150% at 50% 0%, transparent 55%, rgba(90, 50, 20, 0.08) 100%),
+		linear-gradient(#fffaf5, #fffaf5);
+	--image-depth-edge: inset 0 0 0 1px rgba(60, 35, 15, 0.05), inset 0 -24px 32px -24px rgba(60, 35, 15, 0.08);
 
 	--shadow-sm: 0 1px 2px rgba(60, 35, 15, 0.05), 0 1px 3px rgba(60, 35, 15, 0.05);
 	--shadow-md: 0 2px 4px rgba(60, 35, 15, 0.04), 0 8px 24px rgba(60, 35, 15, 0.08);
@@ -59,6 +80,11 @@ $bp-lg: 1200px;
 	--glow-opacity: 0.35;
 	--image-backdrop: #f4efea;
 	--image-filter: brightness(0.94);
+	--image-depth:
+		radial-gradient(70% 120% at 0% 0%, rgba(252, 126, 63, 0.08), transparent 70%),
+		radial-gradient(130% 150% at 50% 0%, transparent 45%, rgba(0, 0, 0, 0.22) 100%),
+		linear-gradient(#fdf6ee, #fdf6ee);
+	--image-depth-edge: inset 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 -24px 32px -24px rgba(0, 0, 0, 0.25);
 
 	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
 	--shadow-md: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.3);

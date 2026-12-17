@@ -1,7 +1,7 @@
 ---
 layout: post
 title: How to prevent form spam
-image: spam.png
+image: spam.jpg
 description: Preventing common spam really isn't all that hard, so I figured I'd write down a couple of techniques that should be useful for any contact form, comments section or really any form that accepts user input. While there's no silver bullet against spambots, it's easy enough to make it too inconvenient for spammers to bother.
 tags: [ spam, forms, JavaScript ]
 ---

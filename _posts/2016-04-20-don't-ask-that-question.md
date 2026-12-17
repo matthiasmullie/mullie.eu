@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Don't ask that question
-image: question.png
+image: question.jpg
 description: I've always been afraid of asking stupid questions. Silly, right? So I usually make sure I've done thorough research before asking a question when I get stuck. I also hate not understanding how things work. So I just try to figure them out.
 tags: [ productivity ]
 ---

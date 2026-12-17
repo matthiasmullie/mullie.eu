@@ -1,7 +1,7 @@
 ---
 layout: post
 title: How JavaScript promises work
-image: promises.png
+image: promises.jpg
 description: The world of JavaScript has had promises since long, in the form of libraries like Q, BlueBird and many others, like jQuery's deferred. And it's been native in JavaScript for a while now.
 tags: [ JavaScript, promises ]
 ---

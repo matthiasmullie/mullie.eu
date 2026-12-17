@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Building a reactive frontend
-image: reactive.png
+image: reactive.jpg
 description: Constraints precluded using any of the available frameworks at that time, but we did end up borrowing some ideas and unintentionally & iteratively ended up building our own little reactive architecture.
 tags: [ JavaScript ]
 ---
